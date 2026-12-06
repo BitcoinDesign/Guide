@@ -150,7 +150,7 @@ LNURL-withdraw allows a user to pull a payment from another user. These are usef
    retina = "/assets/images/guide/how-it-works/payment-request-formats/lnurl@2x.jpg"
    mobile = "/assets/images/guide/how-it-works/payment-request-formats/lnurl-mobile.jpg"
    mobileRetina = "/assets/images/guide/how-it-works/payment-request-formats/lnurl-mobile@2x.jpg"
-   alt-text = "How LSPs offer liquidity as a service"
+   alt-text = "QR codes for LNURL pay, Lightning address, and LNURL withdraw"
    width = 800
    height = 348
 %}
@@ -212,7 +212,7 @@ Below are the primary address types available to test if your application suppor
    retina = "/assets/images/guide/how-it-works/payment-request-formats/adresses@2x.jpg"
    mobile = "/assets/images/guide/how-it-works/payment-request-formats/adresses-mobile.jpg"
    mobileRetina = "/assets/images/guide/how-it-works/payment-request-formats/adresses-mobile@2x.jpg"
-   alt-text = "How LSPs offer liquidity as a service"
+   alt-text = "QR codes for legacy, script, SegWit, and Taproot bitcoin addresses"
    width = 800
    height = 348
 %}
