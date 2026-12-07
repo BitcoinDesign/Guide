@@ -86,9 +86,33 @@ Let's take a look at how fees surface in a regular send flow, and how users can 
    layout = "float-right-desktop"
 %}
 
-On the lightning network, payments are passed between nodes to get from the sender to the receiver. Each of those nodes may charge a base fee and a second fee based on a percentage of the amount forwarded. Fees paid can vary, but are typically in the single-digit or double-digit Satoshi range (a small fraction of on-chain fees).
+On the lightning network, forwarding nodes can charge a fixed fee and a fee proportional to the amount they forward. The total depends on the route and payment amount, and may change if the wallet chooses a different route.
 
 </div>
+
+#### Set and explain a routing fee limit
+
+On the send confirmation screen, distinguish the **estimated routing fee** from the **maximum routing fee** the user authorizes. The estimate can change as the wallet searches for a route. The limit applies to the whole payment, even if it is split across routes. Show separately any service fee not covered by the limit, and make clear which fees are included in the maximum total.
+
+For example, if there is no separate service fee:
+
+| Send confirmation | Amount |
+| --- | ---: |
+| Recipient gets | 50,000 sats |
+| Estimated routing fee | 38.505 sats |
+| Maximum routing fee | 39 sats |
+| Maximum total | 50,039 sats |
+
+A percentage can help explain the fee, but pair it with the equivalent amount. If no route is available within the limit, say so: **“No route found within your 39-sat fee limit.”** Let the user retry at the same limit or review and approve a higher one. Do not raise the limit automatically. After payment, show the actual fee and total in the receipt instead of the estimate or limit.
+
+<details markdown="1">
+<summary>How the example fee is calculated</summary>
+
+Calculate backwards from the recipient. An upstream node forwards enough for both the recipient and downstream fees. The [Lightning routing specification](https://github.com/lightning/bolts/blob/master/07-routing-gossip.md#htlc-fees) defines each forwarding fee as a base fee plus a proportional fee. Work in whole millisatoshis (msats), rounding the proportional term down: `fee = base + floor(amount forwarded × ppm / 1,000,000)`.
+
+In the example, the last forwarding node charges `2,000 + floor(50,000,000 × 500 / 1,000,000) = 27,000 msats`. The preceding node therefore forwards `50,027,000 msats` and charges `1,500 + floor(50,027,000 × 200 / 1,000,000) = 11,505 msats`. The route costs `38,505 msats` (38.505 sats). It fits under a 39-sat limit, not under a 38-sat limit. This illustrates the limit; it is not a recommendation for a default fee.
+
+</details>
 
 #### Service fees
 
