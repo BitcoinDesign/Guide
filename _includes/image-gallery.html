@@ -2,12 +2,13 @@
 
 {% for item in include.pages %}
 
-{% capture imageURL %}{{ page.image_base }}{{ item.file }}.png{% endcapture %}
-{% capture imageURLRetina %}{{ page.image_base }}{{ item.file }}@2x.png{% endcapture %}
+{% assign imageExt = item.ext | default: "png" %}
+{% capture imageURL %}{{ page.image_base }}{{ item.file }}.{{ imageExt }}{% endcapture %}
+{% capture imageURLRetina %}{{ page.image_base }}{{ item.file }}@2x.{{ imageExt }}{% endcapture %}
 {% capture captionText %}{{ item.caption | no_runts | markdownify }}{% endcapture %}
 
 {%- if item.modalImage != nil -%}
-   {% capture modalImage %}{{ page.image_base }}{{ item.modalImage }}.png{% endcapture %}
+   {% capture modalImage %}{{ page.image_base }}{{ item.modalImage }}.{{ imageExt }}{% endcapture %}
 {% else %}
    {% assign modalImage = nil %}
 {%- endif -%}

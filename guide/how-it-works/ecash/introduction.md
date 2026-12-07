@@ -119,19 +119,19 @@ Cashu and Fedimint use various terms for the processes of creating, redeeming, a
 
 #### Creating ecash
 
-**1. User deposits funds** - The user deposits bitcoin into a mint or federation. Typically this is done by generating a lightning invoice through the mint and paying it.
+**1. User deposits funds** - The user deposits bitcoin into a mint or federation. This is typically done by paying a lightning invoice (BOLT11), sending to a reusable lightning offer (BOLT12), or depositing to an on-chain bitcoin address where supported by the mint.
 
-**2. Ecash creation** - Upon successful payment, the wallet generates secrets and [blinds](https://en.wikipedia.org/wiki/Blinding_(cryptography)) them. The wallet then sends the blinded messages to the mint or federation, which returns [blind signature](https://en.wikipedia.org/wiki/Blind_signature) on the blinded messages. The blinding process ensures that the mint cannot link the tokens to the user, preserving privacy.
+**2. Ecash creation** - Upon successful payment, the wallet generates secrets and [blinds](https://en.wikipedia.org/wiki/Blinding_(cryptography)) them. The wallet then sends the blinded messages to the mint or federation, which returns [blind signatures](https://en.wikipedia.org/wiki/Blind_signature) on the blinded messages. The blinding process ensures that the mint cannot link the tokens to the user, preserving privacy.
 
-**3. Ecash receipt** - The user receives a set of proofs that correspond to specific amounts of bitcoin. These proofs can be combined to create an ecash token of any amount denominated in bitcoin.
+**3. Ecash receipt** - The user receives a set of proofs that correspond to specific amounts of bitcoin (or another unit supported by the mint). These proofs can be combined to create an ecash token of any amount.
 
 #### Converting ecash to bitcoin
 
-**1. User initiates conversion** - A user initiates a conversion request with their mint or federation, typically by paying a Lightning invoice.
+**1. User initiates conversion** - A user initiates a conversion request with their mint or federation, such as paying a lightning invoice, lightning address, BOLT12 offer, or withdrawing to an on-chain bitcoin address.
 
 **2. Ecash verification and invalidation** - The mint or federation verifies the validity of the ecash tokens. Upon verification, the mint or federation invalidates these tokens, ensuring they cannot be reused. This step prevents double-spending.
 
-**3. Bitcoin transfer** - Once the tokens are verified and invalidated, the mint or federation sends an equivalent amount of bitcoin to the user.
+**3. Bitcoin transfer** - Once the tokens are verified and invalidated, the mint or federation sends an equivalent amount of bitcoin to the requested destination.
 
 #### Terminology translation table
 
@@ -164,27 +164,33 @@ When a user sends an ecash token to another user, the wallet verifies the mint's
    layout = "full-width"
 %}
 
-Sending ecash and receiving can be done via multiple methods to suit different needs. One of the advantages of bitcoin-backed ecash is that the tokens are just text, which is very flexible and can be transmitted via any communication medium. Some unique ways that ecash can be sent and received, which are not possible with on-chain or Lightning payments, include the following:
+Sending and receiving ecash can be done via multiple methods to suit different needs. One of the advantages of bitcoin-backed ecash is that tokens are bearer data—just text or compact binary payloads—so they can travel over virtually any communication medium without touching the mint during handoff. Some unique ways that ecash can be sent and received, which are difficult or impossible with on-chain or lightning payments alone, include the following:
 
-#### Text message, such as email, chat apps, or SMS
-Users can send ecash by copying and pasting the token string. This is particularly useful for online payments or when using text based communication platforms.
+#### NFC tap-to-pay
+Because ecash tokens can be passed directly from device to device, ecash enables genuine contactless tap-to-pay experiences. A point-of-sale terminal or receiver can present a payment request over NFC, and the payer's wallet writes an ecash token back in a single tap—feeling much like tapping a card or phone at checkout.
 
-#### Bluetooth transmission
-Most applications allow users to share a token via Bluetooth. However, more comprehensive Bluetooth sending and receiving functionalities have not yet been fully developed.
+#### Text messages, chat apps, and Nostr
+Users can send ecash by copying and pasting a token string over SMS, email, or any messenger, or by responding to a payment request over Nostr relays. Chat apps can also embed ecash wallets directly, turning pasted tokens into claimable payment cards inside a conversation.
 
-#### QR codes
-On the base chain and Lightning network, QR codes provide directions for where to send Bitcoin. In contrast, ecash tokens can be embedded within a QR code itself. The ecash token can be claimed by simply scanning the QR code. This method is particularly useful for in person payments or quick transfers, and also enables physical bearer assets like paper notes.
+#### Bluetooth and mesh networks
+Ecash tokens can travel directly between nearby devices over Bluetooth and peer-to-peer mesh networks without requiring an active internet connection on the sender's side. The recipient can verify the mint's signature offline and redeem the token when they next come online.
+
+#### QR codes and animated QR codes
+On the base chain and lightning network, QR codes provide directions for where to send bitcoin. In contrast, ecash tokens can be embedded within a QR code itself and claimed by scanning it. For larger tokens made up of many proofs, wallets can use animated QR codes that cycle through compact frames. Static token QR codes also enable physical bearer instruments like printed ecash banknotes and conference giveaways.
+
+#### Alternative and programmable mediums
+Because tokens (or compact deterministic seeds that restore them) are small payloads, ecash has also been transmitted inside ordinary image files using steganography, over short audio tones between nearby devices, inside emojis, and directly in HTTP `402 Payment Required` headers for pay-per-request web APIs and autonomous AI agents.
 
 ---
 
 ## Comparisons and considerations
-{% include tip/open.html color="blue" icon="info" label="Ecash is a custodial solution" %}
+{% include tip/open.html color="blue" icon="info" label="Ecash is custodial at the mint, bearer in your pocket" %}
 
-This means someone else holds your bitcoin. Be aware that this subjects users to custodial risks.
+Someone else (a solo mint or a federation of guardians) holds the underlying bitcoin backing your ecash. Always communicate this custody model plainly—never describe ecash as self-custodial. At the same time, unlike a traditional custodial account, there are no logins or server-side balances: users hold blinded bearer tokens on their own device with unconditional exit to any lightning address or supported withdrawal rail.
 
 {% include tip/close.html %}
 
-Since ecash is a custodial solution, it’s important to weigh its benefits against the risks of other custodial options. The risk profile of ecash is similar to custodial Lightning, but with some added benefits.
+Since ecash is a custodial solution, it’s important to weigh its benefits against the risks of other custodial options. The risk profile of ecash is similar to custodial lightning, with stronger privacy and bearer-instrument portability.
 
 
 ### Bitcoin custody spectrum
@@ -206,7 +212,7 @@ The spectrum of decentralization and custody for bitcoin ranges from highly dece
 
 * **Secure against theft (rug pulls)** - Custodial lightning and solo mints run by a single entity (such as Cashu mints) are more susceptible to rug pull scenarios. Multiple-guardian federations are more secure against theft, as funds are stored in a multi-sig wallet and require multiple guardians to be malicious or compromised for theft to occur.
 
-* **Offline transfer** - Ecash can be transferred offline, while custodial lightning typically requires an online connection. However, ecash needs to be redeemed online, and until then, the recipient risks double spending. In such cases, proof of double spend can help deter theft in some social situations.
+* **Offline transfer** - Ecash can be handed off offline over QR, Bluetooth, or NFC, and modern signature schemes allow the receiving wallet to verify that a token was genuinely signed by the mint without an internet connection. However, the token still needs to be swapped online at the mint to prevent double-spending, unless locked or backed by a social trust relationship.
 
 * **Regulatory risk** - Ecash and custodial lightning are both subject to regulatory actions that can impact their operations. Custodial services are required to hold money on behalf of other people and facilitate payments, which typically requires licenses. Both could be affected by changes in laws or enforcement actions.
 
