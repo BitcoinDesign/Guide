@@ -229,6 +229,19 @@ Status indicators are important for on-chain transactions since they take longer
 
 </div>
 
+### When a lightning channel closes
+
+A channel closing is not a payment to another person. Group related on-chain transactions under one activity entry, such as **Channel closing**. Tell users what happened, where their bitcoin is going, and whether they need to do anything. Keep pending proceeds separate from both spendable lightning and spendable on-chain balances.
+
+| What the wallet knows | What to show |
+| --- | --- |
+| The closing transaction has been broadcast but not confirmed. | **Waiting for confirmation.** Label the expected amount as an estimate and show known fees separately. |
+| The close is confirmed, but an output is still locked. | **Bitcoin temporarily locked.** When known, show the remaining blocks before the wallet can move those funds. |
+| The wallet has sent a follow-up transaction to collect funds. | **Waiting for funds to arrive.** Do not count them as available until the wallet can spend them. |
+| The proceeds are spendable in this wallet. | **Available on-chain.** Show the amount received and how to use it. If the proceeds went to a different wallet, show the destination instead of adding them to this wallet's balance. |
+
+A cooperative close can pay directly to the destination without a channel-specific waiting period. In a force close, some outputs may unlock at different times. For a delayed output of the party that force-closed, the [relative delay](https://github.com/lightning/bolts/blob/master/03-transactions.md#to_local-output) starts in the block that confirms the closing transaction. For example, if the close confirms at block 800,000 and the delay is 144 blocks, a transaction spending that output can first confirm at block 800,144. That is not a promise about when it will confirm. Show amounts as they become available, and avoid promising a clock time.
+
 ### The recipient field
 
 <div class="center" markdown="1">
