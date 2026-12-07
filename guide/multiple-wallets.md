@@ -260,7 +260,7 @@ An archived single-key wallet, which the user migrated away from (see the [upgra
 
 <hr style="margin-top: 15px" />
 
-Other scenarios for separate wallets could include additional layers like [Ecash](https://en.wikipedia.org/wiki/Ecash), or features like separate [stablecoin](https://en.wikipedia.org/wiki/Stablecoin) balances. Unless you are intentionally designing a general-purpose application, try to design with specific use cases in mind that you can derive decisions from.
+Other scenarios for separate wallets could include additional layers like [ecash]({{ '/guide/how-it-works/ecash/introduction/' | relative_url }}), or features like separate [stablecoin](https://en.wikipedia.org/wiki/Stablecoin) balances. Unless you are intentionally designing a general-purpose application, try to design with specific use cases in mind that you can derive decisions from.
 
 Whichever types of wallets you decide to include in your product, try to guide users towards ones that best fit their use case. Below is an example of structuring a series of questions that result in a recommended wallet configuration. Users still have the option to adjust before committing.
 
