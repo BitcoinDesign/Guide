@@ -148,6 +148,14 @@ Now Alice wants to send bitcoin received to the shared wallet. She can initiate 
 **Do's**
 - Make sure the multi-key setup itself is backed up properly, including [extended public keys]({{ '/guide/glossary/#extended-public-key-xpub-ypub-zpub' | relative_url }}) for all the participating keys, fingerprint and derivation.
 
+**Test recovery without the usual coordinator**
+
+Before funding a shared wallet, rehearse with a separate test wallet. Say Alice, Robert, and Charles use a 2-of-3 wallet, but the app that normally collects their signatures is unavailable. Alice and Robert can still approve a spend if they have their own signing keys and a backup of the full wallet setup. That setup still needs all three public keys, including Charles’s. Two signing keys without the setup are not enough to reconstruct the original wallet.
+
+1. In a compatible recovery tool, restore the test wallet from its setup backup, such as its receiving and change [output script descriptors]({{ '/guide/glossary/#output-script-descriptor' | relative_url }}). Verify that a known receive address matches the original.
+2. Find the test funds and make a test spend in the recovery tool. Check that one signature is insufficient, then use two signers to complete the spend and check that it confirms on the test network. Each signer should keep their private key on their own trusted signing device.
+3. Repeat the rehearsal when the wallet setup or the people responsible for recovery change.
+
 **Products that use this scheme**
 - [Sparrow Wallet](https://sparrowwallet.com/)
 - [Casa](https://keys.casa) co-managed 2-of-3, or 3-of-5
