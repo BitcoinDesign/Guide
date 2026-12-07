@@ -246,7 +246,7 @@ Payment requests may also contain recipient names. These can be used to suggest 
 
 {% include image-gallery.html pages = page.imagesPayInvoice %}
 
-Note that automating matching of contacts to payment requests is a sensitive matter. If it cannot be based on unspoofable identifiers, then users should have to review and approve the match.
+Treat a suggested match differently from a match to payment information the wallet has already verified. Ask the user to review and approve a new contact association rather than relying on a display name alone.
 
 ### Sending from the home screen
 
@@ -265,6 +265,19 @@ Contacts can also be assigned to invoices that will be paid by others.
 When browsing the [activity]({{ '/guide/daily-spending-wallet/activity/' | relative_url }}) screen, users may come across payments they want to assign contacts to. While applications should try to automatically make connections between payments and contacts by matching addresses, this is not possible oftentimes.
 
 {% include image-gallery.html pages = page.imagesActivity %}
+
+### Sharing contact details with a lightning payment
+
+Saving a reusable lightning offer is a local action. Sharing information that helps the recipient recognize you and pay you back is a separate choice. [BOLT 12 contacts (bLIP 42)](https://github.com/lightning/blips/blob/master/blip-0042.md) defines an optional way to share this information. Support for lightning offers alone does not mean a wallet supports contact sharing.
+
+| Situation | What to show |
+| --- | --- |
+| The user pays a saved contact. | Offer **Share my payment details** on the review screen. Name the recipient, show the return offer or human-readable payment address that will be shared, and explain that the recipient may recognize later payments. Let the user pay without sharing these details, even if they have shared before. |
+| A received payment matches an existing contact. | Show the saved contact name, not a new name supplied by the payment. Keep the saved payment destination unchanged. |
+| A received payment has contact details but no match. | Show it as an unknown sender. Let users choose **Create contact** or **Link to existing contact** after they confirm who paid them. Only offer **Pay back** when a usable return destination is available. For a shared BIP-353 name, verify the payment request’s signature against the offer it resolves to. |
+| No contact details are available. | Show the payment normally and let the user add a local label. Do not imply that the other wallet will recognize the contact. |
+
+For example, Maya and Sam can recognize payments when their wallets use the same pair of offers and both choose to share. If Sam pays from another wallet with a different offer key, Maya may see an unknown sender. She can link the payment after confirming with Sam, without replacing his saved offer. A wallet's match associates a payment with saved contact information; it does not verify the person's real-world identity.
 
 ### A contact card for the wallet owner
 
