@@ -47,7 +47,7 @@ First, the transaction must have sufficient funding. For example, to send X, the
 
 Second, as blockspace is limited, miners prioritize transactions by *fee per byte* to maximize revenue. The minimum relay fee must accompany transactions for confirmation (therefore, inputs must equal X + fee).
 
-Third, transaction outputs must have a value of 500 sats or more. Anything less than this value is considered a "dust" output, and these transactions are often not relayed and confirmed by most nodes and miners in the network.
+Third, a change output needs to be large enough to be worth creating. The dust threshold depends on the output type and relay policy; it is not a fixed 500 sats. If a wallet does not create a change output, show how much of the remainder will instead be paid as a fee.
 
 Finally, wallet owners need to label their incoming and outgoing (change) coins. Labels provide context to a wallet’s transaction history and coin provenance, making it easier to successfully employ coin control for privacy optimization.
 
@@ -285,6 +285,40 @@ A user chooses to send a payment to one of their contacts. They enter the amount
 
 </div>
 
+
+### Design patterns for manual selection
+
+**Start with groups, then reveal individual coins.** Group coins by user-provided labels, such as salary or a refund. Show the spendable total and coin count for each group, and let the user expand it to inspect individual coins. Leave unlabeled coins explicitly marked as unknown. If one group cannot fund the payment, explain the shortfall instead of silently adding coins from another group.
+
+```text
+Choose inputs for a 100,000 sat payment
+Salary     120,000 sats · 2 coins  [View]
+Refund      30,712 sats · 1 coin   [View]
+[Use salary coins]    [Choose individual coins]
+```
+
+**Compare complete payment options before signing.** Show the recipient amount, estimated fee, change, input count and the labels that would be linked on-chain. Let the user keep their earlier choice. Labels are local context, not proof of ownership or a privacy score.
+
+```text
+Review options for the same 100,000 sat payment
+One group       Fee 836 sats · Change 19,164 sats
+Two groups      Fee 712 sats · No change
+                Links salary and refund in one transaction
+[Use one group]    [Review the other input set]
+```
+
+#### Worked example: the price of keeping groups apart
+
+For a proposed input set, estimate the fee in satoshis as `F = ceil(r × v)`, where `r` is the fee rate in sats per virtual byte and `v` is the estimated virtual size with those inputs and outputs. Change is `C = sum(inputs) − payment − F`. Recalculate the size if the output layout changes. For a transaction without change, the actual fee is the entire difference between its inputs and the payment.
+
+Suppose the wallet holds salary coins of 70,000 and 50,000 sats and a refund coin of 30,712 sats. For a 100,000 sat payment at a target of 4 sats/vB:
+
+| Inputs | Labels linked | Estimated size | Fee | Change |
+|---|---|---:|---:|---:|
+| 70,000 + 50,000 sats | Salary only | 209 vB | 836 sats | 19,164 sats |
+| 70,000 + 30,712 sats | Salary and refund | 178 vB | 712 sats | None |
+
+In this example the one-group option costs 124 extra sats now. If eventually spending its change adds an estimated 68 vB at 2 sats/vB, that adds another 136 sats, for an estimated 260-sat difference across both spends. Future fee rates and signed transaction sizes can vary. Show the assumptions and keep the linkage warning separate from the fee comparison.
 
 {% include fact/pros.html %}
 - Gives user full control over coin selection. They can choose to optimize for privacy, cost, or speed
