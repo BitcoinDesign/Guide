@@ -250,11 +250,11 @@ As noted above, some of these techniques are highly experimental. So we shouldn'
 
 ---
 
-Next, view the [case studies]({{ '/guide/case-studies/' | relative_url }}) that can help you build better bitcoin products.
+Next, learn how quantum computing and AI affect the cryptography bitcoin relies on in [quantum and cryptographic risk]({{ '/guide/how-it-works/quantum-risk/' | relative_url }}).
 
 {% include next-previous.html
    previousUrl = "/guide/how-it-works/custom-spending-conditions/"
    previousName = "Custom spending conditions"
-   nextUrl = "/guide/case-studies/"
-   nextName = "Case studies"
+   nextUrl = "/guide/how-it-works/quantum-risk/"
+   nextName = "Quantum and cryptographic risk"
 %}

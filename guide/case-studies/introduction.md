@@ -57,8 +57,8 @@ How a UX redesign transformed a DIY signing device into one of Bitcoin's most ac
 ---
 
 {% include next-previous.html
-   previousUrl = "/guide/how-it-works/stabilizing-bitcoin-value/"
-   previousName = "Stabilizing bitcoin value"
+   previousUrl = "/guide/how-it-works/quantum-risk/"
+   previousName = "Quantum and cryptographic risk"
    nextUrl = "/guide/case-studies/blixt-wallet/"
    nextName = "Blixt wallet"
 %}
