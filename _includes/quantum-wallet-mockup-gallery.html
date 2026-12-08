@@ -1,0 +1,17 @@
+{%- comment -%}
+A sideways scrolling gallery of quantum-ready wallet mockups, like image-gallery.html.
+Parameters:
+- pages: list with file (mockup name), alt and caption, and optionally ratio
+{%- endcomment -%}
+<div class="image-slide-gallery qw-mockup-gallery">
+{% for item in include.pages %}
+{% capture mockupRatio %}{{ item.ratio | default: "390 / 844" }}{% endcapture %}
+{% include quantum-wallet-mockup.html
+   name = item.file
+   alt-text = item.alt
+   caption = item.caption
+   ratio = mockupRatio
+   max-width = 250
+%}
+{% endfor %}
+</div>

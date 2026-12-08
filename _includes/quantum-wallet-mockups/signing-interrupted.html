@@ -1,0 +1,17 @@
+{% include quantum-wallet-mockups/status-bar.html %}
+<div class="mk-glow -attention" style="top:6em; opacity:0.45"></div>
+<div class="mk-nav2"><svg class="mk-icon" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>Sign on your device</span><span></span></div>
+<div class="mk-stack mk-center" style="--gap:0.6em; align-items:center; padding-top:0.5em">
+<div class="mk-icon-circle -attention"><svg class="mk-icon" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0V8zM12 17v4"/></svg></div>
+<div class="mk-large-title">Signing stopped</div>
+<div class="mk-subhead">Your device disconnected at coin 2 of 3.<br>Nothing has been sent.</div>
+</div>
+<div class="mk-group">
+<div style="justify-content:flex-start"><svg class="mk-icon mk-ok2" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="mk-body2" style="flex:1">Coin 1</span><span class="mk-footnote">Signed</span></div>
+<div style="justify-content:flex-start"><svg class="mk-icon mk-attention" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="mk-body2" style="flex:1">Coin 2</span><span class="mk-footnote mk-right">Not received<br>Safe to sign again</span></div>
+<div style="justify-content:flex-start"><svg class="mk-icon" viewBox="0 0 24 24" style="opacity:0.4"><circle cx="12" cy="12" r="9"/></svg><span class="mk-body2" style="flex:1">Coin 3</span><span class="mk-footnote">Waiting</span></div>
+</div>
+<div class="mk-stack mk-push" style="--gap:0.25em">
+<div class="mk-btn2 -primary">Reconnect and continue</div>
+<div class="mk-btn2 -plain">Cancel payment</div>
+</div>

@@ -3,7 +3,6 @@ layout: guide
 title: Multiple wallets
 description: A UX reference design for a multi-key bitcoin wallet designed for both daily spending and storing medium amounts.
 nav_order: 9
-last_reference_design: true
 permalink: /guide/multiple-wallets/
 main_classes: -no-top-padding
 image: https://bitcoin.design/assets/images/guide/multiple-wallets/multi-wallet-preview.jpg
@@ -438,6 +437,6 @@ However, users should be aware that the accounts have identical security propert
 {% include next-previous.html
    previousUrl = "/guide/shared-wallet/"
    previousName = "Shared wallet"
-   nextUrl = "/guide/how-it-works/"
-   nextName = "How it works"
+   nextUrl = "/guide/quantum-ready-wallet/"
+   nextName = "Quantum-ready wallet"
 %}

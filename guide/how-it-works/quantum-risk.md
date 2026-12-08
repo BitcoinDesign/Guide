@@ -78,6 +78,8 @@ This page explains what could break, what could not, which coins are affected, a
 
 **A known break, with unknown timing. Act on what you control.**
 
+For practical design patterns that help users reduce their risk and migrate to safer setups, see the [quantum-ready wallet]({{ '/guide/quantum-ready-wallet/' | relative_url }}) reference design.
+
 {% include tip/open.html color="blue" label="Note" icon="info" %}
 
 This is a rapidly evolving topic. Research, proposals and estimates change often, and nothing on this page is final. This page was last reviewed in December 2026. The links under [more information](#more-information) have the latest status.
@@ -298,6 +300,8 @@ Most exposure today comes from how coins are used, and that is something wallets
 
 Bitcoin's own history also shows that users rarely move to new address types on their own. Taproot was activated in 2021, and only around one in ten transaction inputs use it today. Change happens when wallets update their defaults. This puts product builders in a central position for any future migration.
 
+The [quantum-ready wallet]({{ '/guide/quantum-ready-wallet/' | relative_url }}) reference design explores these patterns in detail.
+
 ---
 
 #### More information
@@ -314,7 +318,7 @@ Bitcoin's own history also shows that users rarely move to new address types on 
 
 ---
 
-Next, view the [case studies]({{ '/guide/case-studies/' | relative_url }}) that can help you build better bitcoin products.
+To see how wallets can put this into practice, read the [quantum-ready wallet]({{ '/guide/quantum-ready-wallet/' | relative_url }}) reference design. Or continue to the [case studies]({{ '/guide/case-studies/' | relative_url }}).
 
 {% include next-previous.html
    previousUrl = "/guide/how-it-works/stabilizing-bitcoin-value/"
