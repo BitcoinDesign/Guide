@@ -20,9 +20,10 @@ Discussion: https://github.com/BitcoinDesign/Guide/issues/1133
 This topic moves fast. Numbers and proposal status were last reviewed in December 2026.
 Sections that are likely to change are marked with "Where things stand" callouts.
 
-Reviewed on 2026-12-08 against the design posted on Delving Bitcoin by a group of ten
-developers (new address type similar to P2MR, SHRINCS, optional P-521 path, Tripwire):
-https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/19
+Reviewed on 2026-12-09 against the design posted on Delving Bitcoin by a group of ten
+developers (new address type similar to P2MR, SHRINCS, optional P-521 path, Tripwire), including
+the 2026-12-08 edit that added optional secp256k1 hybrids, and all 79 replies up to that date:
+https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338
 This is most likely the same group as the nine developers behind the earlier joint statement
 mentioned in the "Where things stand" callout under "How bitcoin might respond".
 
@@ -168,7 +169,7 @@ AI is often mentioned alongside quantum computing, but it affects bitcoin's secu
 
 Quantum computing is a *known* break with unknown timing: the method exists, but the machines don't yet. With AI, there is no published break of bitcoin's cryptography. As of December 2026, no published finding shows that AI has weakened the elliptic curve signatures or hash functions bitcoin uses.
 
-In December 2026, US government agencies said that AI companies had privately disclosed findings affecting some cryptography in use today. They did not say which methods, and said there is no immediate, widespread threat. Several prominent bitcoin developers have since said that confidence in the elliptic curve bitcoin uses (called secp256k1) is eroding, and proposed an upgrade that no longer relies on it (see [how bitcoin might respond](#how-bitcoin-might-respond)).
+In December 2026, US government agencies said that AI companies had privately disclosed findings affecting some cryptography in use today. They did not say which methods, and said there is no immediate, widespread threat. Several prominent bitcoin developers have since said that confidence in the elliptic curve bitcoin uses (called secp256k1) is eroding, and proposed an upgrade that no longer relies on it, keeping it only as an optional extra layer (see [how bitcoin might respond](#how-bitcoin-might-respond)).
 
 A weakness of this kind would target the same step as a quantum computer: getting from a public key to its private key. Coins whose public key is hidden would be protected in the same way. Unlike a quantum computer, it may affect some elliptic curves much more than others, so larger, well-studied curves could still offer a safety margin.
 
@@ -260,7 +261,9 @@ The smallest SHRINCS signatures require the signer to keep track of how many sig
 
 The same proposal offers a second way to spend: signatures on P-521, a standardized elliptic curve that is much larger than the one bitcoin uses today. It is not quantum-resistant. But it offers more margin against classical attacks, keeps signatures small, and keeps features many wallets rely on, such as [extended public keys]({{ '/guide/glossary/#extended-public-key-xpub-ypub-zpub' | relative_url }}).
 
-The proposal expects that P-521 spending may need to be switched off one day, either by a later upgrade or automatically by a mechanism called *Tripwire*, if someone demonstrates a break. For this to be possible without taking anyone's coins, every address of the new type must also include a way to spend with SHRINCS. Coins without one could become unspendable.
+Signatures can also be combined. A payment can require a SHRINCS and a P-521 signature together, so it stays safe as long as either one holds. The authors suggest this as a safeguard against mistakes in new signing software. After feedback, the proposal also lets wallets add a signature with today's curve (secp256k1) on top of P-521, in either way of spending. This can only add security. Today's curve can't be used on its own, or with SHRINCS alone.
+
+The proposal expects that P-521 spending may need to be switched off one day, by a later upgrade. A mechanism called *Tripwire* writes this expectation into the rules: anyone who can break P-521 and chooses to show it publicly would switch it off automatically. Its authors describe it as a way to set expectations, not a security feature, since an attacker could simply not trigger it. For P-521 to be switched off without taking anyone's coins, every address of the new type must also include a way to spend with SHRINCS. Coins without one could become unspendable.
 
 This is separate from what happens to coins in older address types. The proposal takes no position on that question.
 
@@ -279,7 +282,7 @@ Several of these ideas rely on users still having their recovery phrase. This is
 
 {% include tip/open.html color="blue" label="Where things stand" icon="info" %}
 
-As of December 2026, no quantum-related change to bitcoin has been activated. In early December 2026, a group of nine bitcoin developers published a joint statement making quantum-resistant signatures a priority, with draft proposals expected by the end of January 2027. Shortly after, a group of ten developers shared a concrete design: a new address type similar to P2MR, with SHRINCS signatures and an optional P-521 path, with draft proposals and code to follow. The question of what to do with coins that don't move remains open. The links under "More information" have the latest status.
+As of December 2026, no quantum-related change to bitcoin has been activated. In early December 2026, a group of nine bitcoin developers published a joint statement making quantum-resistant signatures a priority, with draft proposals expected by the end of January 2027. Shortly after, a group of ten developers shared a concrete design: a new address type similar to P2MR, with SHRINCS signatures and an optional P-521 path, with draft proposals and code to follow. It drew a lot of feedback, and was updated to allow today's curve as an extra layer. Two points remain most debated: whether Tripwire should apply to everyone or be optional, and whether to use P-521, a different large curve, or today's curve. The question of what to do with coins that don't move remains open. The links under "More information" have the latest status.
 
 {% include tip/close.html %}
 
@@ -309,7 +312,7 @@ Bitcoin's own history also shows that users rarely move to new address types on 
 - [Against quantum recovery of bitcoin](https://blog.lopp.net/against-quantum-recovery-of-bitcoin/) (Jameson Lopp)
 - [Quantum threat timeline report](https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/) (Global Risk Institute)
 - [BIP-360: Pay to Merkle root](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki) and [BIP-361: Post quantum migration and legacy signature sunset](https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki) (bitcoin improvement proposals)
-- [Design for a bitcoin cryptography upgrade](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/19) (Delving Bitcoin)
+- [Design for a bitcoin cryptography upgrade](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338) (Delving Bitcoin)
 - [SHRINCS](https://github.com/SHRINCS/shrincs-bip/blob/f6ec72bce4835a4b881a759c464c34c1aeb6d7a8/SHRINCS.md) (draft specification)
 
 ---
