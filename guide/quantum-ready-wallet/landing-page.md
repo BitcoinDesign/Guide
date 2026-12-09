@@ -20,10 +20,10 @@ Background: /guide/how-it-works/quantum-risk/
 Discussion: https://github.com/BitcoinDesign/Guide/issues/1133
 
 This is a concept exploration. The protocol changes it assumes are not final. Keep the
-assumptions section up to date as proposals change. Last reviewed December 2026, including the
-design posted on Delving Bitcoin on 2026-12-08 (new address type similar to P2MR, SHRINCS,
-optional P-521 path, Tripwire):
-https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/19
+assumptions section up to date as proposals change. Last reviewed 2026-12-09, including the
+design posted on Delving Bitcoin (new address type similar to P2MR, SHRINCS, optional P-521 path,
+Tripwire), its 2026-12-08 edit adding optional secp256k1 hybrids, and all 79 replies:
+https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338
 
 To do:
 - The app screens are HTML mockups, not images. Each screen is a file in
@@ -33,7 +33,8 @@ To do:
   these pages only, not a general component system. Edit wording directly in those files, and keep
   it in sync with the alt text on the page. The phase timeline works the same way
   (_includes/diagrams/ and _sass/minima/article/_diagram.scss).
-- A Figma prototype, plus remaining screens: home with a subtle Phase 0 notice, restoring a
+- A Figma prototype, plus remaining screens: home with a subtle Phase 0 notice, testing the
+  quantum-resistant path, restoring a
   wallet after Phase 1, and error states (fee spike before a scheduled send, not enough funds
   for the fee, broadcast failure).
 - Dates in the mockups (March 3, 2031 and March 3, 2033) are examples, chosen to show two
@@ -88,7 +89,7 @@ This is a rapidly evolving topic. The protocol changes this design is based on a
 This design is a concept exploration. It assumes a possible sequence of events, based on proposals discussed in the bitcoin community. The background for each phase is explained in [how bitcoin might respond]({{ '/guide/how-it-works/quantum-risk/' | relative_url }}#how-bitcoin-might-respond).
 
 - **Phase 0 - Today.** No changes to bitcoin. Wallets can only reduce exposure with existing tools. See [today]({{ '/guide/quantum-ready-wallet/' | relative_url }}today/).
-- **Phase 1 - New address type.** Bitcoin activates a new address type that can hold quantum-resistant spending conditions and hides them until spending. In the [leading proposal](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/19), it offers [quantum-resistant signatures]({{ '/guide/how-it-works/quantum-risk/' | relative_url }}#quantum-resistant-signatures) from the start, plus an optional way to spend with a [larger elliptic curve]({{ '/guide/how-it-works/quantum-risk/' | relative_url }}#a-larger-elliptic-curve) (P-521) that may be switched off later. Earlier designs had signatures arriving later, which could mean moving coins twice. See [new address type]({{ '/guide/quantum-ready-wallet/' | relative_url }}new-address-type/).
+- **Phase 1 - New address type.** Bitcoin activates a new address type that can hold quantum-resistant spending conditions and hides them until spending. In the [leading proposal](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338), it offers [quantum-resistant signatures]({{ '/guide/how-it-works/quantum-risk/' | relative_url }}#quantum-resistant-signatures) from the start, plus an optional way to spend with a [larger elliptic curve]({{ '/guide/how-it-works/quantum-risk/' | relative_url }}#a-larger-elliptic-curve) (P-521) that may be switched off later. Earlier designs had signatures arriving later, which could mean moving coins twice. The design is still debated, especially whether its switch-off mechanism should apply to everyone, and which elliptic curve to use. See [new address type]({{ '/guide/quantum-ready-wallet/' | relative_url }}new-address-type/).
 - **Phase 2 - Deadlines announced.** Bitcoin may adopt rules that phase out older address types, as proposed in [BIP-361](https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki). For example, they could first block payments *to* them, and a few years later block spending *from* them. See [deadlines and recovery]({{ '/guide/quantum-ready-wallet/' | relative_url }}deadlines-and-recovery/).
 - **Phase 3 - After a deadline.** Payments to older address types are blocked. After the second deadline, coins that can only be spent with today's signatures may only be recoverable through a special process, if at all. See [what happens to coins that don't move]({{ '/guide/how-it-works/quantum-risk/' | relative_url }}#what-happens-to-coins-that-dont-move).
 
@@ -257,6 +258,7 @@ How to switch defaults and guide users through moving their coins, including pro
 - *Depends on:* standard descriptors, key derivation paths and [PSBT]({{ '/guide/glossary/#partially-signed-bitcoin-transaction-psbt' | relative_url }}) support for the new type, in wallet libraries and signing devices.
 - Make the new type the default for receiving and change, with a fallback for senders.
 - Always include a quantum-resistant way to spend, and check imported wallet setups for one.
+- Choose how the wallet signs, and let users test the quantum-resistant path.
 - Offer a migration flow with fee options, progress, and problem states.
 - Account for the cost of each way of spending when choosing coins.
 - Support raising fees on stuck transactions.
@@ -292,7 +294,9 @@ This design leaves several questions open. Contributions are welcome.
 - How should wallets label Taproot coins if experts reach a different consensus?
 - How can backups for signature methods that count their signatures be made simple and safe?
 - If quantum-resistant signatures arrive later than the new address type after all, should users move their coins twice, or wait? The leading proposal avoids this by offering both together.
-- How should wallets present two ways of spending, an everyday one and a quantum-resistant backup, without confusing users?
+- How should wallets present several ways of spending, such as an everyday one and a quantum-resistant backup, without confusing users? Which combination should they sign with by default?
+- Can a recovery phrase alone restore the quantum-resistant path? And if one quantum-resistant key is used across many addresses, does spending from them link them together?
+- How can users check that their quantum-resistant backup works, without a costly test payment?
 - Should bitcoin or wallets offer a cheaper way to move coins whose fee is higher than their value?
 - How will lightning channels migrate, and how much of it can be automated?
 - Which reminder cadence and channels work best in practice? The defaults in [escalate in stages]({{ '/guide/quantum-ready-wallet/deadlines-and-recovery/#escalate-in-stages' | relative_url }}) are a starting point to test.
@@ -303,7 +307,7 @@ This design leaves several questions open. Contributions are welcome.
 #### For developers
 
 - [BIP-360: Pay to Merkle root](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki) and [BIP-361: Post quantum migration and legacy signature sunset](https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki), both drafts as of December 2026. The proposed address type has been tried in private test setups and on a separate test network run by a company. It is not on bitcoin's own test networks yet.
-- [Design for a bitcoin cryptography upgrade](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/19) (Delving Bitcoin, December 2026). An output type similar to P2MR, which may differ from BIP-360 in its details, with separate script leaf versions for quantum-resistant and elliptic curve spending. See also [SHRINCS](https://github.com/SHRINCS/shrincs-bip/blob/f6ec72bce4835a4b881a759c464c34c1aeb6d7a8/SHRINCS.md), [Tripwire](https://gnusha.org/pi/bitcoindev/td8wPWxRVg0rQIdP41uibTvWuIoCvGYpvfX022TaDurf-qu1TMm1TmWogw-JTs4C7Mt-97cvJCBW66z4g-Vc2fsSoo-Qxfm8Lcnd384Uink=%40wuille.net/) and [separate leaf types for ECC and PQC scripts](https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288).
+- [Design for a bitcoin cryptography upgrade](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338) (Delving Bitcoin, December 2026). An output type similar to P2MR, which may differ from BIP-360 in its details, with separate script leaf versions for quantum-resistant and elliptic curve spending. See also [SHRINCS](https://github.com/SHRINCS/shrincs-bip/blob/f6ec72bce4835a4b881a759c464c34c1aeb6d7a8/SHRINCS.md), [Tripwire](https://gnusha.org/pi/bitcoindev/td8wPWxRVg0rQIdP41uibTvWuIoCvGYpvfX022TaDurf-qu1TMm1TmWogw-JTs4C7Mt-97cvJCBW66z4g-Vc2fsSoo-Qxfm8Lcnd384Uink=%40wuille.net/) and [separate leaf types for ECC and PQC scripts](https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288).
 - [Output script descriptors](https://github.com/bitcoin/bips/blob/master/bip-0380.mediawiki) (BIP-380 and following) and [wallet policies](https://github.com/bitcoin/bips/blob/master/bip-0388.mediawiki) (BIP-388), to describe and register wallet setups.
 - [PSBT](https://github.com/bitcoin/bips/blob/master/bip-0174.mediawiki) (BIP-174, 370 and 371), for passing transactions between wallets and signing devices.
 - [Wallet labels](https://github.com/bitcoin/bips/blob/master/bip-0329.mediawiki) (BIP-329), to export and import labels, for example a note that a key was shared. There is no standard field for exposure yet.

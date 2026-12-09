@@ -157,7 +157,7 @@ Quantum attacks could start to look possible before bitcoin has a new address ty
 
 ### If the elliptic curve path is switched off
 
-In the leading proposal, spending with the elliptic curve (P-521) path in the new address type can be switched off, either by a later upgrade or automatically by a mechanism called *Tripwire* if someone demonstrates a break. Unlike the deadlines above, this could happen at any block, without months of notice. Coins with a quantum-resistant path stay spendable, but every payment from then on uses the larger signatures. Wallets should be ready for this from the start:
+In the leading proposal, spending with the elliptic curve (P-521) path in the new address type can be switched off by a later upgrade. A mechanism called *Tripwire* would also switch it off automatically if someone publicly shows they can break P-521, though an attacker could choose not to. Unlike the deadlines above, this could happen at any block, without months of notice. Coins with a quantum-resistant path stay spendable, but every payment from then on uses the larger signatures. Wallets should be ready for this from the start:
 
 - **Switch automatically.** Sign with the quantum-resistant path as soon as the switch-off happens, without asking the user to choose.
 - **Re-sign waiting payments.** Unconfirmed, scheduled, or partly signed transactions that use the elliptic curve path will not confirm anymore. Prepare them again, and tell the user what changed.
@@ -169,6 +169,8 @@ In the leading proposal, spending with the elliptic curve (P-521) path in the ne
 ### Multi-key wallets
 
 [Multi-key]({{ '/guide/how-it-works/private-key-management/multi-key/' | relative_url }}) wallets need every key holder to be involved. Migrating means updating each signing device, creating a new wallet setup with new keys, backing it up, and moving the funds. Signing devices may get quantum-resistant features at different times. Only create the new setup once enough devices can sign with its quantum-resistant path, not just its elliptic curve path.
+
+The two paths also behave differently with several keys. Signatures on the elliptic curve path can be combined into one, as with today's keys. Quantum-resistant signatures can't, so the quantum-resistant path needs each key holder's signature separately, which makes payments through it larger.
 
 Treat this as a coordinated process, with an overview of which key holders have completed which steps. The [shared wallet]({{ '/guide/shared-wallet/' | relative_url }}) and [inheritance wallet]({{ '/guide/inheritance-wallet/making-changes/' | relative_url }}) reference designs show related patterns for making changes to a multi-key setup.
 
