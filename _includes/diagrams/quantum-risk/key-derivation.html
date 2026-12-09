@@ -1,0 +1,16 @@
+<div class="dg-blob -blue" style="width:420px; height:420px; left:-100px; top:-140px"></div>
+<div class="dg-blob -red" style="width:380px; height:380px; left:46%; top:-60px"></div>
+<div class="dg-blob -blue" style="width:360px; height:360px; right:-120px; bottom:-160px"></div>
+<div class="dg-chain">
+<div class="dg-node"><div class="dg-node-title">Recovery phrase</div><div class="dg-node-text">12 or 24 words</div></div>
+<div class="dg-link"><span>One-way</span><span class="dg-arrow"></span></div>
+<div class="dg-node"><div class="dg-node-title">Private key</div><div class="dg-node-text">Signs transactions</div></div>
+<div class="dg-link"><span>One-way</span><span class="dg-arrow"></span><span class="dg-arrow -back"></span><span class="-threat">Quantum</span></div>
+<div class="dg-node -risk"><div class="dg-node-title">Public key</div><div class="dg-node-text">Visible once you spend from the address. Taproot: always.</div></div>
+<div class="dg-link"><span>Hashed</span><span class="dg-arrow"></span></div>
+<div class="dg-node"><div class="dg-node-title">Address</div><div class="dg-node-text">A hash of the public key</div></div>
+</div>
+<div class="dg-legend">
+<div class="dg-legend-item"><span class="dg-swatch -safe"></span><div><div class="dg-legend-title">Stays safe</div><div class="dg-legend-text">A public key does not reveal the recovery phrase it came from. Hash functions, mining and bitcoin’s rules are not meaningfully affected.</div></div></div>
+<div class="dg-legend-item"><span class="dg-swatch -risk"></span><div><div class="dg-legend-title">At risk</div><div class="dg-legend-text">Anyone who can work out a private key from a visible public key can spend those coins. The risk is theft of specific coins, not a collapse of the network.</div></div></div>
+</div>

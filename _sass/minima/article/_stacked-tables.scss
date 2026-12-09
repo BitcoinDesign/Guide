@@ -1,0 +1,72 @@
+// Tables that turn each row into a card on small screens, so long text doesn't
+// squeeze into narrow columns. Opt in per page with main_classes: -stacked-tables
+// (used on the quantum pages). js/stacked-tables.js copies each column name onto
+// its cells as data-label, which shows above the value, or next to it when all
+// values are short (-compact). Two-column tables need no labels.
+
+.main.-stacked-tables article table {
+  @include media-query(small) {
+    display: block;
+
+    // Hidden visually, kept for screen readers
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    tbody,
+    tr,
+    td {
+      display: block;
+    }
+
+    tr {
+      padding: ($spacing-unit / 2) 0;
+      border-bottom: 1px solid $table-border-color;
+
+      &:first-child {
+        border-top: 1px solid $table-border-color;
+      }
+    }
+
+    td {
+      padding: 0;
+      border-bottom: 0;
+
+      &:first-child {
+        font-weight: 600;
+      }
+
+      & + td {
+        margin-top: 0.25em;
+      }
+    }
+
+    td[data-label]::before {
+      content: attr(data-label);
+      display: block;
+      margin-top: 0.6em;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      opacity: 0.6;
+    }
+
+    // Short values: label and value on one line
+    &.-compact td[data-label] {
+      display: flex;
+      gap: 0.75em;
+      align-items: baseline;
+
+      &::before {
+        flex: 0 0 9.5em;
+        margin-top: 0;
+      }
+    }
+  }
+}

@@ -203,6 +203,7 @@ Explanations of various technical aspects of bitcoin and lightning.
 [Lightning services]({{ '/guide/how-it-works/lightning-services/' | relative_url }})<br />
 [Sign in with bitcoin]({{ '/guide/how-it-works/sign-in-with-bitcoin/' | relative_url }})<br />
 [Silent payments]({{ '/guide/how-it-works/silent-payments/' | relative_url }})<br />
+[Quantum and cryptographic risk]({{ '/guide/how-it-works/quantum-risk/' | relative_url }})<br />
 
 </div>
 </div>
