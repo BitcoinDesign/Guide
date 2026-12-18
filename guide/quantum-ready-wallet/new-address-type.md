@@ -54,7 +54,7 @@ Part of the quantum-ready wallet reference design. See the editor's notes on the
 
 ---
 
-This page covers Phase 1 of the [quantum-ready wallet]({{ '/guide/quantum-ready-wallet/' | relative_url }}) reference design. See the [assumptions]({{ '/guide/quantum-ready-wallet/#assumptions' | relative_url }}) for all phases. It assumes bitcoin has activated a new address type that can hold quantum-resistant spending conditions. As in the leading proposal of December 2026, each address can combine a quantum-resistant way to spend (SHRINCS) with an optional elliptic curve way to spend (P-521). Today's curve (secp256k1) can be added on top of either, but not used on its own. In this phase, the main job of the wallet is to switch defaults and help users move their coins, at a pace that makes sense for them.
+This page covers Phase 1 of the [quantum-ready wallet]({{ '/guide/quantum-ready-wallet/' | relative_url }}) reference design. See the [assumptions]({{ '/guide/quantum-ready-wallet/#assumptions' | relative_url }}) for all phases. It assumes bitcoin has activated a new address type that can hold quantum-resistant spending conditions. As in the leading proposal of December 2026, called Waystone, each address can combine quantum-resistant ways to spend (SHRINCS) with ways to spend on a larger elliptic curve (P-521). Today's curve (secp256k1) can be added on top of either, but not used on its own. In this phase, the main job of the wallet is to switch defaults and help users move their coins, at a pace that makes sense for them.
 
 ## Switch the default
 
@@ -77,7 +77,9 @@ As with SegWit and Taproot, some services may not be able to send to the new add
 
 ## Always include a quantum-resistant path
 
-In the leading proposal, an address of the new type can hold several ways to spend. The quantum-resistant path uses SHRINCS, on its own or together with a signature on a larger elliptic curve (P-521). The elliptic curve path uses P-521 alone. Either one can add a signature with today's curve (secp256k1) on top, which can only add security. The elliptic curve path keeps payments small and works with today's tools, such as extended public keys. But it may be switched off one day, possibly at short notice. Coins that can only be spent that way would then become unspendable.
+In the leading proposal, an address of the new type can hold several ways to spend. A quantum-resistant path uses SHRINCS, on its own or together with a signature on a larger elliptic curve (P-521). An elliptic curve path uses P-521 alone. Either one can add a signature with today's curve (secp256k1) on top, which can only add security. The elliptic curve path keeps payments small, and can support extended public keys once there are standards for the larger curve.
+
+But P-521 is not quantum-resistant, and may need to be switched off one day. Bitcoin won't require addresses to include a quantum-resistant path, so it's up to wallets. Coins without one could then only be protected by taking them from their owners, or not at all.
 
 - **Never create an address without a quantum-resistant path.** This applies to receiving, change, and migration.
 - **Check wallet setups you import.** If a [descriptor]({{ '/guide/glossary/#output-script-descriptor' | relative_url }}) has no quantum-resistant path, explain the risk and offer to move the coins to a setup that has one.
@@ -92,9 +94,9 @@ Which combination to sign with is a decision for the wallet, not for each paymen
 
 | Approach | Trade-off |
 |---|---|
-| Everyday signing with the elliptic curve path, quantum-resistant backup | Lowest fees, and works with extended public keys. Payments use the larger signatures only if the elliptic curve path is switched off. |
+| Everyday signing with the elliptic curve path, quantum-resistant backup | Lowest fees, and can work with extended public keys. Payments use the larger signatures only if the elliptic curve path is switched off. |
 | Quantum-resistant and elliptic curve signatures together | Higher fees. Stays safe if either one fails, including mistakes in new signing software. |
-| Adding today's curve on top of either | About 64 bytes more per signature. May reassure users and teams who trust today's curve the most. |
+| Adding today's curve on top of any of these | About 64 bytes more per signature. May reassure users and teams who trust today's curve the most. Quantum-resistant signatures with today's curve, without P-521, are also possible. |
 
 Whichever the wallet picks, describe it in plain words, such as everyday signing and a quantum-resistant backup.
 
@@ -187,8 +189,8 @@ Quantum-resistant signatures are much larger than today's signatures. How much a
 | Way of spending | Signature size | Simple payment |
 |---|---|---|
 | Today's signatures, for comparison | About 64 to 72 bytes | About 150 vB |
-| Elliptic curve (P-521) | Larger than today, still small | A little more than today |
-| Quantum-resistant (SHRINCS), with a reliable signature count | From 548 bytes | About 290 vB |
+| Elliptic curve (P-521) | 131 bytes | A little more than today |
+| Quantum-resistant (SHRINCS), with a reliable signature count | 548 to 4,615 bytes | From about 290 vB |
 | Quantum-resistant (SHRINCS), without one | Up to 5,777 bytes | About 1,600 vB |
 | Combined | The sum of the signatures used. Today's curve adds about 64 bytes. | |
 
@@ -224,9 +226,11 @@ Some quantum-resistant signature methods must count how many signatures a key ha
 
 - A recovery phrase may still restore the keys, but the wallet needs to avoid reusing an old count after restoring. SHRINCS switches to its larger, slower signatures after restoring to stay safe.
 - Wallets that sign day to day with the elliptic curve path don't need the count for everyday payments. The quantum-resistant path is then a backup, and its larger signatures are acceptable.
-- Save the new count before a signature leaves the device.
+- Save the new count before a signature leaves the device, on storage that can't be rolled back to an older version. The [SHRINCS guidance](https://github.com/SHRINCS/shrincs-bip/blob/main/docs/state.md) rules out ordinary files, databases, cloud storage, and the blockchain as the only copy. Signing devices can keep a small check value and let the companion app store the count.
+- Never reusing addresses also avoids most of the risk of signing twice with the same count.
 - If a wallet is open on several devices that sign with the same keys, each needs its own share of signatures, or has to use the larger signature type. One option is a separate quantum-resistant key for each device. Devices that don't sign can still show balances and prepare payments. The details depend on which method bitcoin adopts.
 - A recovery phrase only restores coins in the new address type if the restoring app knows where to look. Until there is a standard way to find them, back up the wallet setup (descriptor) as well, even for single-key wallets.
+- Payments signed with and without the count look different on the blockchain, and may reveal how many signatures a key has made. This is still being worked on.
 - It is not settled how quantum-resistant keys are derived from a recovery phrase. SHRINCS keys can't be derived from an extended public key like today's keys. If one quantum-resistant key is used across many addresses, spending through it could link them. Back up the wallet setup until there is a standard.
 - Backups that include wallet setup details, such as for multi-key wallets, need to be updated after migration. An older backup may not know about the new addresses.
 

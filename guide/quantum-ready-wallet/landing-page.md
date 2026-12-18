@@ -20,10 +20,13 @@ Background: /guide/how-it-works/quantum-risk/
 Discussion: https://github.com/BitcoinDesign/Guide/issues/1133
 
 This is a concept exploration. The protocol changes it assumes are not final. Keep the
-assumptions section up to date as proposals change. Last reviewed 2026-12-09, including the
-design posted on Delving Bitcoin (new address type similar to P2MR, SHRINCS, optional P-521 path,
-Tripwire), its 2026-12-08 edit adding optional secp256k1 hybrids, and all 79 replies:
-https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338
+assumptions section up to date as proposals change. Last reviewed 2026-12-18, against the
+Waystone proposal posted on Delving Bitcoin on 2026-12-17 and its first 11 replies:
+https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789
+Waystone uses P2MR (BIP-360) with one leaf type, where each key has a type: P-521, SHRINCS, or
+both, each optionally with secp256k1 added. It has no Tripwire, and a SHRINCS backup is optional.
+These pages use "quantum-resistant path" for a spending path with SHRINCS, and "elliptic curve
+path" for one with P-521 only.
 
 To do:
 - The app screens are HTML mockups, not images. Each screen is a file in
@@ -89,7 +92,7 @@ This is a rapidly evolving topic. The protocol changes this design is based on a
 This design is a concept exploration. It assumes a possible sequence of events, based on proposals discussed in the bitcoin community. The background for each phase is explained in [how bitcoin might respond]({{ '/guide/how-it-works/quantum-risk/' | relative_url }}#how-bitcoin-might-respond).
 
 - **Phase 0 - Today.** No changes to bitcoin. Wallets can only reduce exposure with existing tools. See [today]({{ '/guide/quantum-ready-wallet/' | relative_url }}today/).
-- **Phase 1 - New address type.** Bitcoin activates a new address type that can hold quantum-resistant spending conditions and hides them until spending. In the [leading proposal](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338), it offers [quantum-resistant signatures]({{ '/guide/how-it-works/quantum-risk/' | relative_url }}#quantum-resistant-signatures) from the start, plus an optional way to spend with a [larger elliptic curve]({{ '/guide/how-it-works/quantum-risk/' | relative_url }}#a-larger-elliptic-curve) (P-521) that may be switched off later. Earlier designs had signatures arriving later, which could mean moving coins twice. The design is still debated, especially whether its switch-off mechanism should apply to everyone, and which elliptic curve to use. See [new address type]({{ '/guide/quantum-ready-wallet/' | relative_url }}new-address-type/).
+- **Phase 1 - New address type.** Bitcoin activates a new address type that can hold quantum-resistant spending conditions and hides them until spending. In the leading proposal, called [Waystone](https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789), it offers [quantum-resistant signatures]({{ '/guide/how-it-works/quantum-risk/' | relative_url }}#quantum-resistant-signatures) from the start, plus signatures on a [larger elliptic curve]({{ '/guide/how-it-works/quantum-risk/' | relative_url }}#a-larger-elliptic-curve) (P-521) that keep payments small. Earlier designs had signatures arriving later, which could mean moving coins twice. The most debated remaining question is whether today's elliptic curve should also be allowed on its own. See [new address type]({{ '/guide/quantum-ready-wallet/' | relative_url }}new-address-type/).
 - **Phase 2 - Deadlines announced.** Bitcoin may adopt rules that phase out older address types, as proposed in [BIP-361](https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki). For example, they could first block payments *to* them, and a few years later block spending *from* them. See [deadlines and recovery]({{ '/guide/quantum-ready-wallet/' | relative_url }}deadlines-and-recovery/).
 - **Phase 3 - After a deadline.** Payments to older address types are blocked. After the second deadline, coins that can only be spent with today's signatures may only be recoverable through a special process, if at all. See [what happens to coins that don't move]({{ '/guide/how-it-works/quantum-risk/' | relative_url }}#what-happens-to-coins-that-dont-move).
 
@@ -140,7 +143,7 @@ Use alarming colors and vague claims that do not say what is affected or why.
 
 Avoid terms like "quantum-proof" or "quantum-safe". As of December 2026, no wallet can sign transactions on bitcoin's main network with quantum-resistant signatures, because bitcoin does not support them yet. Some signing devices can already check firmware updates with quantum-resistant signatures. This protects the device's software, not the user's bitcoin transactions.
 
-The same care applies once a new address type exists. Spending through its elliptic curve (P-521) path still relies on an elliptic curve, so don't describe those payments as quantum-resistant. What protects the coins is that a quantum-resistant path is always there as well.
+The same care applies once a new address type exists. Spending through its elliptic curve (P-521) path still relies on an elliptic curve, so don't describe those payments as quantum-resistant. What protects the coins is a quantum-resistant backup path, which wallets should always add.
 
 Terms like "quantum-ready" or "ready for upgrades" are fine when they describe what the wallet can do, not a protection it offers.
 
@@ -285,7 +288,7 @@ How to escalate reminders before deadlines, explain blocked payments, help dorma
 - Be honest about coins that can't be recovered.
 
 *If attacks look possible early*
-- Switch to quantum-resistant signing at once if the elliptic curve path is switched off.
+- Be ready to sign with the quantum-resistant path if the larger elliptic curve is switched off.
 
 ## Open questions
 
@@ -307,7 +310,8 @@ This design leaves several questions open. Contributions are welcome.
 #### For developers
 
 - [BIP-360: Pay to Merkle root](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki) and [BIP-361: Post quantum migration and legacy signature sunset](https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki), both drafts as of December 2026. The proposed address type has been tried in private test setups and on a separate test network run by a company. It is not on bitcoin's own test networks yet.
-- [Design for a bitcoin cryptography upgrade](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338) (Delving Bitcoin, December 2026). An output type similar to P2MR, which may differ from BIP-360 in its details, with separate script leaf versions for quantum-resistant and elliptic curve spending. See also [SHRINCS](https://github.com/SHRINCS/shrincs-bip/blob/f6ec72bce4835a4b881a759c464c34c1aeb6d7a8/SHRINCS.md), [Tripwire](https://gnusha.org/pi/bitcoindev/td8wPWxRVg0rQIdP41uibTvWuIoCvGYpvfX022TaDurf-qu1TMm1TmWogw-JTs4C7Mt-97cvJCBW66z4g-Vc2fsSoo-Qxfm8Lcnd384Uink=%40wuille.net/) and [separate leaf types for ECC and PQC scripts](https://delvingbitcoin.org/t/separate-leaf-types-for-ecc-and-pqc-scripts/3288).
+- [Waystone: bitcoin cryptography upgrade proposal](https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789) (Delving Bitcoin, December 2026). P2MR as in BIP-360, with one script leaf type in which each public key has a prefix that sets its type: P-521, SHRINCS, or both, each optionally with secp256k1 added. It replaces an [earlier design](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338) that had separate leaf types and a mandatory Tripwire.
+- [BIP-363: SHRINCS](https://github.com/bitcoin/bips/pull/2407) (draft) and its [guidance on storing signature counts](https://github.com/SHRINCS/shrincs-bip/blob/main/docs/state.md).
 - [Output script descriptors](https://github.com/bitcoin/bips/blob/master/bip-0380.mediawiki) (BIP-380 and following) and [wallet policies](https://github.com/bitcoin/bips/blob/master/bip-0388.mediawiki) (BIP-388), to describe and register wallet setups.
 - [PSBT](https://github.com/bitcoin/bips/blob/master/bip-0174.mediawiki) (BIP-174, 370 and 371), for passing transactions between wallets and signing devices.
 - [Wallet labels](https://github.com/bitcoin/bips/blob/master/bip-0329.mediawiki) (BIP-329), to export and import labels, for example a note that a key was shared. There is no standard field for exposure yet.
