@@ -20,10 +20,12 @@ Discussion: https://github.com/BitcoinDesign/Guide/issues/1133
 This topic moves fast. Numbers and proposal status were last reviewed in December 2026.
 Sections that are likely to change are marked with "Where things stand" callouts.
 
-Reviewed on 2026-12-09 against the design posted on Delving Bitcoin by a group of ten
-developers (new address type similar to P2MR, SHRINCS, optional P-521 path, Tripwire), including
-the 2026-12-08 edit that added optional secp256k1 hybrids, and all 79 replies up to that date:
-https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338
+Reviewed on 2026-12-18 against the Waystone proposal posted on Delving Bitcoin on 2026-12-17
+(P2MR as in BIP-360, one leaf type where each key has a type prefix: P-521, SHRINCS, or both,
+each optionally with secp256k1 added; no Tripwire, SHRINCS backup optional), and its first 11
+replies: https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789
+It replaces an earlier design by the same group (thread 3338), which had a mandatory Tripwire and
+a required SHRINCS path.
 This is most likely the same group as the nine developers behind the earlier joint statement
 mentioned in the "Where things stand" callout under "How bitcoin might respond".
 
@@ -239,7 +241,7 @@ Some Taproot coins also have hidden spending paths. Researchers have shown that 
 
 For those coins, protection without moving would depend on a different kind of upgrade, for example one that lets owners prove they know the recovery phrase their keys came from. The same kind of proof could also help other coins from wallets with recovery phrases. None of these options exist yet.
 
-There is currently no expert consensus to recommend switching from Taproot to other address types because of quantum risk. A fair way to describe Taproot coins to users is: the public key is visible, and a future upgrade may make it possible to protect them without moving them. This may change as proposals develop. The leading proposal for an upgrade, as of December 2026, does not include a way to protect Taproot coins without moving them.
+There is currently no expert consensus to recommend switching from Taproot to other address types because of quantum risk. A fair way to describe Taproot coins to users is: the public key is visible, and a future upgrade may make it possible to protect them without moving them. This may change as proposals develop. The leading proposal for an upgrade, as of December 2026, called Waystone, does not include a way to protect Taproot coins without moving them.
 
 ## How bitcoin might respond
 
@@ -249,7 +251,7 @@ Bitcoin cannot simply switch to new cryptography. Changes need broad agreement a
 
 The main proposal is a new address type that keeps the public key and spending conditions hidden until coins are spent, similar to Taproot but without the option to spend with a single visible key ([BIP-360](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki), also called Pay to Merkle Root or P2MR). On its own, this protects against at-rest attacks, but not against on-spend attacks. Designs that keep a Taproot-like visible key, to be switched off later, were also discussed. They have lost support as confidence in today's elliptic curve has weakened.
 
-The address type is a container for spending methods. In December 2026, a group of bitcoin developers proposed a design similar to P2MR that offers two kinds from the start: quantum-resistant signatures, and signatures on a larger elliptic curve (both described below). Earlier ideas had the address type and quantum-resistant signatures arriving separately, which could have meant moving coins twice. A new address type alone does not replace today's signatures. Rules that later restrict today's signatures, as one proposal does ([BIP-361](https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki)), could also affect coins in a new type if they can only be spent with today's signatures.
+The address type is a container for spending methods. In December 2026, bitcoin developers proposed a design called Waystone, which uses P2MR and offers two kinds from the start: quantum-resistant signatures, and signatures on a larger elliptic curve (both described below). Earlier ideas had the address type and quantum-resistant signatures arriving separately, which could have meant moving coins twice. A new address type alone does not replace today's signatures. Rules that later restrict today's signatures, as one proposal does ([BIP-361](https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki)), could also affect coins in a new type if they can only be spent with today's signatures.
 
 ### Quantum-resistant signatures
 
@@ -261,11 +263,11 @@ The smallest SHRINCS signatures require the signer to keep track of how many sig
 
 ### A larger elliptic curve
 
-The same proposal offers a second way to spend: signatures on P-521, a standardized elliptic curve that is much larger than the one bitcoin uses today. It is not quantum-resistant. But it offers more margin against classical attacks, keeps signatures small, and keeps features many wallets rely on, such as [extended public keys]({{ '/guide/glossary/#extended-public-key-xpub-ypub-zpub' | relative_url }}).
+The same proposal offers a second way to spend: signatures on P-521, a standardized elliptic curve that is much larger than the one bitcoin uses today. It is not quantum-resistant. But it offers more margin against classical attacks, and keeps signatures small, at 131 bytes. It can also support features many wallets rely on, such as [extended public keys]({{ '/guide/glossary/#extended-public-key-xpub-ypub-zpub' | relative_url }}), though these need new standards for the larger curve.
 
-Signatures can also be combined. A payment can require a SHRINCS and a P-521 signature together, so it stays safe as long as either one holds. The authors suggest this as a safeguard against mistakes in new signing software. After feedback, the proposal also lets wallets add a signature with today's curve (secp256k1) on top of P-521, in either way of spending. This can only add security. Today's curve can't be used on its own, or with SHRINCS alone.
+Signatures can also be combined. A payment can require a SHRINCS and a P-521 signature together, so it stays safe as long as either one holds. This also guards against mistakes in new signing software. Any of these can add a signature with today's curve (secp256k1) on top, which can only add security. Today's curve can't be used on its own in the new address type, so that the type itself signals stronger cryptography.
 
-The proposal expects that P-521 spending may need to be switched off one day, by a later upgrade. A mechanism called *Tripwire* writes this expectation into the rules: anyone who can break P-521 and chooses to show it publicly would switch it off automatically. Its authors describe it as a way to set expectations, not a security feature, since an attacker could simply not trigger it. For P-521 to be switched off without taking anyone's coins, every address of the new type must also include a way to spend with SHRINCS. Coins without one could become unspendable.
+An address can hold several ways to spend, for example P-521 for everyday payments and SHRINCS as a backup. The proposal does not require a SHRINCS backup, but wallets are expected to add one. If P-521 ever needs to be switched off, coins without such a backup could not be protected without taking them from their owners. An earlier version of the proposal required the backup, along with a mechanism called *Tripwire* that would have switched off P-521 automatically if someone publicly demonstrated a break. Both were dropped after feedback, to make the new address type easier to adopt.
 
 This is separate from what happens to coins in older address types. The proposal takes no position on that question.
 
@@ -284,7 +286,7 @@ Several of these ideas rely on users still having their recovery phrase. This is
 
 {% include tip/open.html color="blue" label="Where things stand" icon="info" %}
 
-As of December 2026, no quantum-related change to bitcoin has been activated. In early December 2026, a group of nine bitcoin developers published a joint statement making quantum-resistant signatures a priority, with draft proposals expected by the end of January 2027. Shortly after, a group of ten developers shared a concrete design: a new address type similar to P2MR, with SHRINCS signatures and an optional P-521 path, with draft proposals and code to follow. It drew a lot of feedback, and was updated to allow today's curve as an extra layer. Two points remain most debated: whether Tripwire should apply to everyone or be optional, and whether to use P-521, a different large curve, or today's curve. The question of what to do with coins that don't move remains open. The links under "More information" have the latest status.
+As of December 2026, no quantum-related change to bitcoin has been activated. In early December 2026, a group of nine bitcoin developers published a joint statement making quantum-resistant signatures a priority, with draft proposals expected by the end of January 2027. Shortly after, a group of ten developers shared a concrete design. After extensive feedback, it was replaced by a revised proposal called Waystone: a new address type (P2MR) with SHRINCS and P-521 signatures, optionally combined with today's curve. It no longer includes Tripwire or requires a SHRINCS backup. The most debated remaining point is whether today's curve should also be allowed on its own. Activation and timing have not been proposed yet. The question of what to do with coins that don't move remains open. The links under "More information" have the latest status.
 
 {% include tip/close.html %}
 
@@ -316,7 +318,7 @@ The [quantum-ready wallet]({{ '/guide/quantum-ready-wallet/' | relative_url }}) 
 - [Against quantum recovery of bitcoin](https://blog.lopp.net/against-quantum-recovery-of-bitcoin/) (Jameson Lopp)
 - [Quantum threat timeline report](https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/) (Global Risk Institute)
 - [BIP-360: Pay to Merkle root](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki) and [BIP-361: Post quantum migration and legacy signature sunset](https://github.com/bitcoin/bips/blob/master/bip-0361.mediawiki) (bitcoin improvement proposals)
-- [Design for a bitcoin cryptography upgrade](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338) (Delving Bitcoin)
+- [Waystone: bitcoin cryptography upgrade proposal](https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789) (Delving Bitcoin), which replaces an [earlier design](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338)
 - [SHRINCS](https://github.com/SHRINCS/shrincs-bip/blob/f6ec72bce4835a4b881a759c464c34c1aeb6d7a8/SHRINCS.md) (draft specification)
 
 ---
