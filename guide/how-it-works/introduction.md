@@ -110,6 +110,12 @@ An explainer for the different techniques for stabilizing bitcoin against other 
 
 ---
 
+### [Quantum and cryptographic risk]({{ '/guide/how-it-works/quantum-risk/' | relative_url }})
+
+How quantum computing and AI affect the cryptography bitcoin relies on, which coins are exposed, and what wallets can do now.
+
+---
+
 {% include next-previous.html
    previousUrl = "/guide/case-studies/saving-satoshi/"
    previousName = "Saving Satoshi"

@@ -1,0 +1,19 @@
+{%- comment -%}
+A diagram built in HTML, rendered from _includes/diagrams/<name>.html.
+Screen readers announce it as one image, using alt-text.
+
+Parameters:
+- name: path below _includes/diagrams/, without .html
+- theme: look of the diagram, defined in _sass/minima/article/_diagram.scss ("wallet" or "risk")
+- alt-text: description of the whole diagram
+- layout: figure layout class, for example "full-width"
+- caption: optional caption, markdown
+{%- endcomment -%}
+<figure class="diagram-figure{% if include.layout %} -{{ include.layout }}{% endif %}">
+<div class="diagram -{{ include.theme }}" role="img" aria-label="{{ include.alt-text | escape }}">
+<div class="diagram__inner" aria-hidden="true">
+{% include diagrams/{{ include.name }}.html %}
+</div>
+</div>
+{% if include.caption %}<figcaption markdown="1">{{ include.caption | no_runts | markdownify }}</figcaption>{% endif %}
+</figure>

@@ -1,0 +1,32 @@
+<div class="dg-blob -red" style="width:420px; height:420px; left:12%; top:-120px"></div>
+<div class="dg-blob -blue" style="width:460px; height:460px; right:-120px; bottom:-180px"></div>
+<div class="dg-panels">
+<div class="dg-panel">
+<div class="dg-panel-title">At-rest attack</div>
+<div class="dg-panel-sub">The public key is already recorded on the blockchain.</div>
+<div class="dg-time">
+<div class="dg-ticks"><span class="-start">2011</span><span style="left:33.33%">2016</span><span style="left:66.67%">2021</span><span class="-end">Today</span></div>
+<div class="dg-bar"><div class="dg-bar-track"><span class="dg-seg -hidden" style="width:33.33%"></span><span class="dg-seg -visible" style="width:66.67%"></span></div><span class="dg-marker" style="left:33.33%"></span></div>
+<div class="dg-seg-labels"><span class="-hidden" style="width:calc(33.33% - 8px)">Key hidden</span><span class="-visible">Spent from in 2016, still holds coins. Key visible, no time limit.</span></div>
+</div>
+<div class="dg-facts">
+<span class="-key">Attacker’s time</span><span class="-strong">Unlimited</span>
+<span class="-key">Affects</span><span>Spent-from addresses, very early outputs, Taproot</span>
+<span class="-key">Timing</span><span>Likely first, even with slow machines</span>
+</div>
+</div>
+<div class="dg-panel">
+<div class="dg-panel-title">On-spend attack</div>
+<div class="dg-panel-sub">The public key appears when a transaction is broadcast.</div>
+<div class="dg-time">
+<div class="dg-ticks"><span style="left:22%">Broadcast</span><span style="left:78%">Confirmed</span></div>
+<div class="dg-bar"><div class="dg-bar-track"><span class="dg-seg -hidden" style="width:22%"></span><span class="dg-seg -visible" style="width:56%"></span><span class="dg-seg -done" style="width:22%"></span></div><span class="dg-marker" style="left:22%"></span></div>
+<div class="dg-seg-labels"><span class="-hidden" style="width:calc(22% - 8px)">Key hidden</span><span class="-visible">Usually minutes, sometimes hours, to calculate the key and send a competing transaction</span></div>
+</div>
+<div class="dg-facts">
+<span class="-key">Attacker’s time</span><span class="-strong">Minutes</span>
+<span class="-key">Affects</span><span>Any coin, at the moment it is spent</span>
+<span class="-key">Timing</span><span>Possibly later, needs fast machines</span>
+</div>
+</div>
+</div>

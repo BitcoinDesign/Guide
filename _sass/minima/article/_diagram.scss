@@ -1,0 +1,607 @@
+// Diagrams built in HTML (see _includes/diagram.html).
+//
+// Each page can set its own visual tone, so diagrams come in themes:
+// - wallet: matches the quantum-ready wallet header and mockups. Black and white,
+//   gradient outlines, dashed for steps that may never happen.
+// - risk: matches the quantum risk header. Light grey, frosted white cards over soft
+//   red-orange and blue spheres.
+//
+// Layouts switch to a single column when the diagram is narrow (container queries at the end).
+
+$dg-outline-light: linear-gradient(
+  135deg,
+  #f2a77c 0%,
+  rgba(0, 0, 0, 0.1) 30%,
+  rgba(0, 0, 0, 0.05) 55%,
+  #e58fae 80%,
+  #7d9cff 100%
+);
+$dg-risk-red: #c4360b;
+$dg-risk-blue: #2c6fa3;
+
+// A 1px gradient outline, drawn with a mask so the fill stays transparent.
+@mixin dg-outline($gradient, $inset: 0, $radius: inherit) {
+  content: "";
+  position: absolute;
+  inset: $inset;
+  border-radius: $radius;
+  padding: 1px;
+  background: $gradient;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+article.guide figure.diagram-figure {
+  display: block;
+
+  // Wide figures run to the edge of the window, like the header images
+  &.-full-width .diagram {
+    border-radius: 0;
+  }
+}
+
+.diagram {
+  container-type: inline-size;
+  width: 100%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 24px;
+  font-family: $base-font-family;
+  line-height: 1.4;
+  color: #111;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+.diagram__inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 44px 32px;
+}
+
+// Soft blurred shape in the background
+.dg-blob {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(36px);
+  pointer-events: none;
+}
+
+// ---------------------------------------------------------------------------
+// Wallet theme
+
+.diagram.-wallet {
+  background: #f6f5f4;
+
+  .dg-blob.-warm {
+    background: radial-gradient(circle at 40% 40%, #ffb38a, #f3c1d6 50%, transparent 70%);
+    opacity: 0.5;
+  }
+
+  .dg-blob.-cool {
+    background: radial-gradient(circle, #9db8ff, #dfe7ff 50%, transparent 70%);
+    opacity: 0.55;
+  }
+}
+
+// Timeline of phases
+.dg-phases {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 16px;
+}
+
+.dg-phase {
+  display: flex;
+  flex-direction: column;
+}
+
+.dg-track {
+  position: relative;
+  height: 20px;
+  margin-bottom: 24px;
+
+  // Line to the next phase
+  &::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: -16px;
+    top: 9px;
+    border-top: 2.5px solid #111;
+  }
+}
+
+.dg-phase:last-child .dg-track::before {
+  right: 0;
+}
+
+.dg-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #111;
+}
+
+.dg-card {
+  position: relative;
+  flex: 1;
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(20, 20, 40, 0.07);
+
+  &::before {
+    @include dg-outline($dg-outline-light);
+  }
+}
+
+// Phases that may never happen: dashed and see-through
+.dg-phase.-maybe {
+  .dg-track::before {
+    border-top-style: dashed;
+  }
+
+  .dg-dot {
+    background: #f6f5f4;
+    border: 2.5px dashed #111;
+  }
+
+  .dg-card {
+    background: transparent;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border: 1.5px dashed #9a958f;
+
+    &::before {
+      display: none;
+    }
+  }
+}
+
+.dg-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6b6762;
+  margin-bottom: 10px;
+}
+
+.dg-card-title {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+
+.dg-card-text {
+  font-size: 15px;
+  color: #4a4744;
+}
+
+// ---------------------------------------------------------------------------
+// Risk theme
+
+.diagram.-risk {
+  background: #e8ebee;
+
+  .dg-blob.-red {
+    background: radial-gradient(circle at 35% 35%, #ffd2c2 0%, #ff5a2a 35%, #ff3b0f 55%, transparent 72%);
+    opacity: 0.5;
+  }
+
+  .dg-blob.-blue {
+    background: radial-gradient(circle at 60% 35%, #ffffff 0%, #a9cbe6 35%, #6fa6cf 55%, transparent 72%);
+    opacity: 0.6;
+  }
+}
+
+// Frosted card
+@mixin dg-frost {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.78), rgba(225, 236, 245, 0.55));
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  backdrop-filter: blur(14px) saturate(130%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 8px 24px rgba(40, 60, 90, 0.08);
+}
+
+// Chain of steps with arrows between them
+.dg-chain {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr) 104px minmax(0, 1.2fr) 96px minmax(0, 1fr);
+  align-items: center;
+}
+
+.dg-node {
+  @include dg-frost;
+  min-height: 124px;
+  padding: 20px 16px;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+
+  &.-risk {
+    background: radial-gradient(120% 140% at 20% 15%, #ff8a5c 0%, #ff4a17 45%, #e2360a 100%);
+    border-color: rgba(255, 255, 255, 0.35);
+    color: #fff;
+    box-shadow: 0 12px 32px rgba(255, 70, 20, 0.28);
+
+    .dg-node-text {
+      opacity: 0.92;
+    }
+  }
+}
+
+.dg-node-title {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.dg-node-text {
+  font-size: 14px;
+  margin-top: 4px;
+  opacity: 0.72;
+}
+
+.dg-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  font-size: 14px;
+  font-weight: 500;
+
+  .-threat {
+    color: $dg-risk-red;
+    font-weight: 600;
+  }
+}
+
+.dg-arrow {
+  position: relative;
+  width: 100%;
+  height: 12px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 1px;
+    top: 5px;
+    border-top: 2px solid currentColor;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    right: 1px;
+    top: 2px;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: rotate(45deg);
+  }
+
+  // Dashed arrow pointing back, for the step an attacker could reverse
+  &.-back {
+    color: $dg-risk-red;
+
+    &::before {
+      border-top-style: dashed;
+    }
+
+    &::after {
+      right: auto;
+      left: 1px;
+      transform: rotate(-135deg);
+    }
+  }
+}
+
+.dg-legend {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: 44px;
+}
+
+.dg-legend-item {
+  display: flex;
+  gap: 14px;
+}
+
+.dg-swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  flex-shrink: 0;
+
+  &.-safe {
+    background: radial-gradient(circle at 35% 30%, #ffffff, #a9cbe6 45%, #6fa6cf);
+  }
+
+  &.-risk {
+    background: radial-gradient(circle at 35% 30%, #ffc2a8, #ff5a2a 50%, #e2360a);
+  }
+}
+
+.dg-legend-title {
+  font-size: 19px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.dg-legend-text {
+  font-size: 15px;
+  color: #3f4448;
+}
+
+// Two panels with a timeline each
+.dg-panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.dg-panel {
+  @include dg-frost;
+  padding: 32px;
+  border-radius: 22px;
+}
+
+.dg-panel-title {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.dg-panel-sub {
+  font-size: 15px;
+  color: #4a4f54;
+  margin-top: 6px;
+}
+
+.dg-time {
+  position: relative;
+  margin-top: 28px;
+}
+
+.dg-ticks {
+  position: relative;
+  height: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #5a5f64;
+
+  span {
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+    white-space: nowrap;
+
+    &.-start {
+      left: 0;
+      transform: none;
+    }
+
+    &.-end {
+      right: 0;
+      transform: none;
+    }
+  }
+}
+
+.dg-bar {
+  position: relative;
+  margin-top: 8px;
+}
+
+.dg-bar-track {
+  display: flex;
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.dg-seg {
+  height: 100%;
+
+  &.-hidden {
+    background: linear-gradient(90deg, #a9cbe6, #6fa6cf);
+  }
+
+  &.-visible {
+    background: linear-gradient(90deg, #ff4a17, #ff8a5c);
+  }
+
+  &.-done {
+    background: #cfd5da;
+  }
+}
+
+.dg-marker {
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #111;
+  transform: translate(-50%, -50%);
+}
+
+.dg-seg-labels {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: 600;
+
+  .-hidden {
+    color: $dg-risk-blue;
+    flex-shrink: 0;
+    min-width: max-content;
+  }
+
+  .-visible {
+    color: $dg-risk-red;
+  }
+}
+
+.dg-facts {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 10px 16px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  font-size: 15px;
+
+  .-key {
+    color: #5a5f64;
+  }
+
+  .-strong {
+    font-weight: 600;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Narrow diagrams: one column
+
+@container (max-width: 760px) {
+  .diagram__inner {
+    padding: 28px 20px;
+  }
+
+  // Phases become a vertical timeline
+  .dg-phases {
+    grid-template-columns: 1fr;
+    row-gap: 16px;
+  }
+
+  .dg-phase {
+    flex-direction: row;
+    gap: 16px;
+  }
+
+  .dg-track {
+    flex-shrink: 0;
+    width: 20px;
+    height: auto;
+    margin: 0;
+
+    &::before {
+      left: 9px;
+      right: auto;
+      top: 34px;
+      bottom: -16px;
+      border-top: 0;
+      border-left: 2.5px solid #111;
+    }
+  }
+
+  .dg-phase.-maybe .dg-track::before {
+    border-left-style: dashed;
+  }
+
+  .dg-phase:last-child .dg-track::before {
+    display: none;
+  }
+
+  .dg-dot {
+    top: 24px;
+  }
+
+  // The chain runs top to bottom
+  .dg-chain {
+    grid-template-columns: 1fr;
+  }
+
+  .dg-node {
+    min-height: 0;
+  }
+
+  .dg-link {
+    flex-direction: row;
+    justify-content: center;
+    gap: 12px;
+    padding: 10px 0;
+  }
+
+  .dg-arrow {
+    width: 12px;
+    height: 36px;
+
+    &::before {
+      left: 5px;
+      right: auto;
+      top: 0;
+      bottom: 1px;
+      border-top: 0;
+      border-left: 2px solid currentColor;
+    }
+
+    &::after {
+      top: auto;
+      bottom: 1px;
+      right: auto;
+      left: 2px;
+      transform: rotate(135deg);
+    }
+
+    &.-back {
+      &::before {
+        border-left-style: dashed;
+      }
+
+      &::after {
+        top: 1px;
+        bottom: auto;
+        left: 2px;
+        transform: rotate(-45deg);
+      }
+    }
+  }
+
+  .dg-legend,
+  .dg-panels {
+    grid-template-columns: 1fr;
+  }
+
+  .dg-legend {
+    gap: 20px;
+    margin-top: 32px;
+  }
+
+  .dg-panel {
+    padding: 24px 20px;
+  }
+
+  .dg-facts {
+    grid-template-columns: 104px 1fr;
+  }
+}
