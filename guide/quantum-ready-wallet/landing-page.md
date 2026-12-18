@@ -222,7 +222,7 @@ The same few messages appear across many screens, over several years. Consistent
 | Public key is visible | Exposed, hacked, unsafe | Describes a fact, not a judgment. |
 | Ready for upgrades | Quantum-proof, quantum-safe, protected | No wallet can offer quantum protection yet. |
 | Older address type, new address type | Legacy, quantum-safe address | Neutral. Once the new type has a common name, like SegWit or Taproot, use that. |
-| Everyday signing, quantum-resistant backup | P-521, SHRINCS, ECC leaf, PQC leaf | Users don't need algorithm names. Describe what each way of spending is for. |
+| Everyday signing, quantum-resistant backup | P-521, SHRINCS, key type, hybrid | Users don't need algorithm names. Describe what each way of spending is for. |
 | Around March 2033, or the exact date once the deadline is close | Soon, before it's too late, Q-Day | Real dates help users plan. Vague urgency doesn't. Deadlines are block heights, so far-off dates are estimates. |
 | Can't be spent the usual way | Frozen, lost, burned | A recovery process may still exist. |
 | Estimated fee about 2,200 sats | Small fee, low cost | Let users judge the cost themselves. |

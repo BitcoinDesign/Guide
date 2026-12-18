@@ -100,7 +100,7 @@ These levels describe *exposure*: whether a coin's public key is visible today. 
 | Taproot | Info only | Can wait | Move before deadline |
 | SegWit and older, never spent from | No label | Can wait | Move before deadline |
 | New address type, with a quantum-resistant path | - | No action | No action |
-| New address type, elliptic curve only | - | Move | Move before deadline |
+| New address type, elliptic curve only | - | Move | Move. Deadlines for older types don't apply, but switching off P-521 would. |
 
 Coins in the new address type are only safe from future rule changes if they can also be spent with a quantum-resistant signature. A wallet should never create coins without such a path (see [new address type]({{ '/guide/quantum-ready-wallet/new-address-type/#always-include-a-quantum-resistant-path' | relative_url }})), but it may find them in imported wallet setups.
 
