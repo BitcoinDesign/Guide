@@ -1,0 +1,857 @@
+// App screen mockups for the quantum-ready wallet pages, built in HTML
+// (see _includes/quantum-wallet-mockup.html). These styles are made for that content only:
+// they are not a general component system, so check them carefully before reusing them elsewhere.
+//
+// Dark style that picks up the quantum-ready wallet header illustration: black and white,
+// layered gradient outlines, soft background glows, blurred shapes and frosted glass.
+//
+// Sizes inside a mockup are in em. 1em is 16px when the mockup is 390px wide,
+// and everything scales with the width of the mockup.
+
+$mk-outline: linear-gradient(
+  135deg,
+  #f7dcc0 0%,
+  rgba(255, 255, 255, 0.35) 22%,
+  rgba(255, 255, 255, 0.06) 48%,
+  #e58fae 78%,
+  #7d9cff 100%
+);
+$mk-outline-alarm: linear-gradient(135deg, #ff9a6b 0%, #ff4b2b 40%, rgba(255, 80, 60, 0.25) 70%, #ff3b3b 100%);
+$mk-primary: linear-gradient(90deg, #f6dfc6 0%, #f0c9c4 55%, #e6b5cf 100%);
+$mk-text-2: rgba(255, 255, 255, 0.72);
+$mk-text-3: rgba(255, 255, 255, 0.56);
+$mk-line: rgba(255, 255, 255, 0.1);
+$mk2-label-2: rgba(235, 235, 245, 0.6);
+$mk2-label-3: rgba(235, 235, 245, 0.32);
+$mk2-fill: rgba(255, 255, 255, 0.075);
+$mk2-sep: rgba(255, 255, 255, 0.09);
+$mk2-tint: #f4d7c4;
+$mk2-pearl: linear-gradient(100deg, #ffe8d4 0%, #f6d0d9 48%, #d9dbff 100%);
+$mk2-attention: #ffbf7a;
+$mk2-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+// A 1px gradient outline, drawn with a mask so the fill stays transparent.
+@mixin mk-outline($gradient, $inset: 0, $radius: inherit) {
+  content: "";
+  position: absolute;
+  inset: $inset;
+  border-radius: $radius;
+  padding: 1px;
+  background: $gradient;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+article.guide figure.qw-mockup-figure {
+  width: 100%;
+  max-width: var(--mockup-max, 390px);
+  margin-left: auto;
+  margin-right: auto;
+
+  &.-float-right-desktop {
+    width: var(--mockup-max, 390px);
+  }
+
+  &.-strip {
+    max-width: none;
+  }
+
+  figcaption {
+    text-align: left;
+  }
+}
+
+.qw-mockup {
+  container-type: inline-size;
+  width: 100%;
+}
+
+// The look of one phone screen. Used for single mockups and for each screen in a strip.
+@mixin mk-screen {
+  font-family: $base-font-family;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+  color: #fff;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: var(--mockup-ratio, 390 / 520);
+  border-radius: 1.75em;
+  padding: 1.5em 1.25em 1.25em;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25em;
+  background:
+    radial-gradient(65% 45% at 0% 30%, rgba(160, 86, 58, 0.42), transparent 70%),
+    radial-gradient(60% 40% at 100% 100%, rgba(70, 104, 170, 0.42), transparent 70%),
+    radial-gradient(50% 30% at 100% 0%, rgba(120, 80, 140, 0.18), transparent 70%),
+    #000;
+  box-shadow: 0 0.75em 2.5em rgba(0, 0, 0, 0.18);
+
+  * {
+    box-sizing: border-box;
+  }
+
+  svg {
+    display: block;
+    flex-shrink: 0;
+  }
+}
+
+.qw-mockup__screen {
+  font-size: calc(100cqi / 24.375);
+
+  &:not(.-strip) {
+    @include mk-screen;
+  }
+}
+
+// Several screens side by side, each with a step label above it
+// Phones keep the same minimum width as in galleries, and the strip scrolls sideways
+// when there isn't room for all of them.
+.qw-mockup__screen.-strip {
+  font-size: 14px;
+  line-height: 1.4;
+  color: inherit;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 12px;
+}
+
+.mk-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(250px, 1fr));
+  gap: 24px 20px;
+  align-items: start;
+}
+
+.mk-step__label {
+  min-height: 2.9em;
+  margin-bottom: 10px;
+
+  b {
+    display: block;
+    font-weight: 600;
+  }
+
+  span {
+    display: block;
+    opacity: 0.65;
+    font-size: 0.9em;
+  }
+}
+
+.mk-phone {
+  container-type: inline-size;
+}
+
+.mk-screen {
+  @include mk-screen;
+  font-size: calc(100cqi / 24.375);
+  aspect-ratio: var(--mk-phone-ratio, 390 / 760);
+}
+
+// A sheet that slides up over a dimmed screen
+.mk-dim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.55);
+  -webkit-backdrop-filter: blur(0.25em);
+  backdrop-filter: blur(0.25em);
+}
+
+.mk-sheet {
+  position: absolute;
+  left: 0.5em;
+  right: 0.5em;
+  bottom: 0.5em;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25em;
+  padding: 0.6em 1.25em 1.75em;
+  border-radius: 2.9em;
+  background: linear-gradient(180deg, rgba(48, 44, 52, 0.9), rgba(22, 20, 24, 0.94));
+  -webkit-backdrop-filter: blur(2em) saturate(160%);
+  backdrop-filter: blur(2em) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 -1em 3em rgba(0, 0, 0, 0.5);
+
+  &::before {
+    @include mk-outline($mk-outline);
+    opacity: 0.7;
+  }
+}
+
+// Layout helpers
+.mk-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap, 0.75em);
+}
+
+.mk-row {
+  display: flex;
+  align-items: center;
+  gap: var(--gap, 0.75em);
+
+  &.-between {
+    justify-content: space-between;
+  }
+
+  &.-top {
+    align-items: flex-start;
+  }
+
+  > .mk-fill {
+    flex: 1;
+  }
+}
+
+.mk-push {
+  margin-top: auto;
+}
+
+.mk-right {
+  text-align: right;
+}
+
+.mk-center {
+  text-align: center;
+}
+
+.mk-icon {
+  width: 1.5em;
+  height: 1.5em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  &.-sm {
+    width: 1.125em;
+    height: 1.125em;
+  }
+}
+
+// Form fields
+.mk-field {
+  min-height: 2.75em;
+  display: flex;
+  align-items: center;
+  padding: 0.5em 1em;
+  border-radius: 0.875em;
+  background: $mk2-fill;
+  color: $mk2-label-3;
+  font-size: 1.0625em;
+
+  &.-sm {
+    min-height: 2.4em;
+    padding: 0.3em 0.75em;
+    font-size: 0.9375em;
+  }
+}
+
+// Mockups in a sideways scrolling gallery
+article.guide .image-slide-gallery.qw-mockup-gallery figure.qw-mockup-figure {
+  width: var(--mockup-max, 250px);
+  max-width: none;
+}
+
+// Shared form controls
+.mk-radio {
+  width: 1.375em;
+  height: 1.375em;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  flex-shrink: 0;
+
+  &.-on {
+    border: 0;
+    background: radial-gradient(circle, #22161b 0 22%, transparent 26%), $mk2-pearl;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 0 0.75em rgba(240, 170, 190, 0.35);
+  }
+}
+
+.mk-check {
+  width: 1.375em;
+  height: 1.375em;
+  border-radius: 0.4em;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &.-on {
+    border: 0;
+    background: $mk2-pearl;
+    color: #22161b;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 0 0.75em rgba(240, 170, 190, 0.35);
+  }
+}
+
+.mk-switch {
+  width: 3.2em;
+  height: 1.95em;
+  border-radius: 999px;
+  background: rgba(120, 120, 128, 0.36);
+  position: relative;
+  flex-shrink: 0;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0.125em;
+    left: 0.125em;
+    width: 1.7em;
+    height: 1.7em;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0.15em 0.4em rgba(0, 0, 0, 0.25);
+  }
+
+  &.-on {
+    background: $mk2-pearl;
+    box-shadow: 0 0 0.9em rgba(240, 170, 190, 0.3);
+
+    &::after {
+      left: auto;
+      right: 0.125em;
+    }
+  }
+}
+
+// A selectable option, highlighted when chosen
+.mk-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  min-height: 3.5em;
+  padding: 0.75em 1em;
+  border-radius: 1.25em;
+  background: $mk2-fill;
+
+  &.-on {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.05));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0.75em 2em rgba(0, 0, 0, 0.35);
+
+    &::before {
+      @include mk-outline($mk-outline);
+    }
+  }
+}
+
+// Progress bar
+.mk-progress {
+  height: 0.375em;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+
+  > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: $mk2-pearl;
+    box-shadow: 0 0 0.75em rgba(240, 170, 190, 0.5);
+  }
+}
+
+// Round icon container, for status icons
+.mk-icon-circle {
+  width: 3.5em;
+  height: 3.5em;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $mk2-fill;
+
+  .mk-icon {
+    width: 1.75em;
+    height: 1.75em;
+  }
+
+  &.-green {
+    color: #7be3ae;
+    background: rgba(70, 200, 130, 0.16);
+    box-shadow: 0 0 2em rgba(70, 200, 130, 0.25);
+  }
+
+  &.-attention {
+    color: $mk2-attention;
+    background: rgba(255, 175, 100, 0.14);
+  }
+}
+
+// Addresses and other machine text
+.mk-mono {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.875em;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.mk-field.-warn {
+  box-shadow: inset 0 0 0 1px rgba(255, 191, 122, 0.55);
+  color: #fff;
+}
+
+// Drag handle at the top of a bottom sheet
+.mk-grabber {
+  width: 2.25em;
+  height: 0.3em;
+  margin: 0 auto -0.5em;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+// Line drawing of a signing device
+.mk-device {
+  align-self: center;
+  width: 7.5em;
+  height: 11.25em;
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  .mk-device__mark {
+    stroke: #f3d6c2;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Screens
+//
+// Every screen starts with {% include quantum-wallet-mockups/status-bar.html %}, which turns on the phone frame
+// (.mk-sb). Do/don't examples use snippet = true instead: no frame, no status bar. Rules:
+// - Type follows iOS sizes: 34px large title, 17px body, 15px secondary, 13px footnote.
+// - Groups use a quiet fill, no outline. Only one element per screen is glass (.mk-glass),
+//   with the gradient outline and a highlight along the top edge.
+// - Glows (.mk-glow) sit behind the element that matters, not in the corners.
+// - Primary buttons are pearl (max one per screen), secondary buttons are glass, text buttons
+//   use the warm tint. Keep copy short: the page around the mockup explains the details.
+// ---------------------------------------------------------------------------
+
+// Refined screens get a thin device bezel, drawn with shadows inside a small margin
+.qw-mockup__screen:has(> .mk-sb),
+.mk-screen:has(> .mk-sb) {
+  margin: 0.45em;
+  border-radius: 3.4em;
+  padding: 4.25em 1em 2.25em;
+  gap: 1.5em;
+  letter-spacing: -0.01em;
+  background: #000;
+  box-shadow:
+    0 0 0 0.4em #0c0c0d,
+    0 0 0 calc(0.4em + 1px) rgba(255, 255, 255, 0.18),
+    0 1.5em 3em rgba(0, 0, 0, 0.22);
+  font-variant-numeric: tabular-nums;
+}
+
+// Snippets: a piece of a screen for do/don't examples, without phone frame or status bar.
+// The height follows the content.
+.qw-mockup__screen.-snippet {
+  aspect-ratio: auto;
+  border-radius: 1.75em;
+  padding: 1.25em;
+  gap: 1em;
+  letter-spacing: -0.01em;
+  background: #000;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 1.5em 3em rgba(0, 0, 0, 0.22);
+  font-variant-numeric: tabular-nums;
+}
+
+// Fine grain over the whole screen, so dark gradients don't band
+.qw-mockup__screen:has(> .mk-sb),
+.mk-screen:has(> .mk-sb),
+.qw-mockup__screen.-snippet {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background-image: $mk2-grain;
+    background-size: 10em;
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+  }
+}
+
+// Status bar, simplified to placeholder shapes: three dots on each side of the island
+.mk-sb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.3em;
+  padding: 0.6em 2.75em 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  &__group {
+    display: flex;
+    gap: 0.3em;
+
+    i {
+      width: 1.2em;
+      height: 0.75em;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+    }
+  }
+
+  &__island {
+    width: 6em;
+    height: 2.2em;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+  }
+}
+
+// Home indicator
+.mk-home {
+  position: absolute;
+  bottom: 0.5em;
+  left: 50%;
+  width: 8.5em;
+  height: 0.3em;
+  margin-left: -4.25em;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+// Glow behind the element that matters
+.mk-glow {
+  position: absolute;
+  z-index: -1;
+  width: 18em;
+  height: 12em;
+  left: 50%;
+  margin-left: -9em;
+  border-radius: 50%;
+  filter: blur(3em);
+  opacity: 0.55;
+  pointer-events: none;
+  background: radial-gradient(closest-side, #ff8a4c, rgba(230, 120, 170, 0.6) 55%, transparent);
+
+  &.-attention {
+    background: radial-gradient(closest-side, #ffa24a, rgba(255, 110, 60, 0.55) 55%, transparent);
+  }
+
+  &.-cool {
+    background: radial-gradient(closest-side, #7f9cff, rgba(240, 180, 210, 0.55) 60%, transparent);
+  }
+}
+
+// Navigation
+.mk-nav2 {
+  display: grid;
+  grid-template-columns: 2.75em 1fr 2.75em;
+  align-items: center;
+  height: 2.75em;
+  margin: -0.5em -0.25em -0.5em;
+  font-size: 1.0625em;
+  font-weight: 600;
+  text-align: center;
+
+  .mk-icon {
+    width: 1.4em;
+    height: 1.4em;
+    stroke-width: 2;
+    color: $mk2-tint;
+  }
+}
+
+// Type
+.mk-large-title {
+  font-size: 2.125em;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.mk-headline {
+  font-size: 1.0625em;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.mk-body2 {
+  font-size: 1.0625em;
+  line-height: 1.3;
+}
+
+.mk-subhead {
+  font-size: 0.9375em;
+  line-height: 1.35;
+  color: $mk2-label-2;
+}
+
+.mk-footnote {
+  font-size: 0.8125em;
+  line-height: 1.4;
+  color: $mk2-label-2;
+}
+
+.mk-hero {
+  font-size: 3em;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+
+  small {
+    font-size: 0.42em;
+    font-weight: 500;
+    letter-spacing: 0;
+    margin-left: 0.25em;
+    color: $mk2-label-2;
+  }
+}
+
+.mk-attention {
+  color: $mk2-attention;
+}
+
+// Grouped list: a quiet fill, rows divided by inset lines
+.mk-group {
+  border-radius: 1.4em;
+  background: $mk2-fill;
+  padding: 0 1em;
+
+  > * {
+    min-height: 2.75em;
+    padding: 0.75em 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75em;
+  }
+
+  > * + * {
+    border-top: 0.5px solid $mk2-sep;
+  }
+}
+
+.mk-group-header {
+  font-size: 0.8125em;
+  color: $mk2-label-2;
+  padding: 0 1.25em;
+  margin-bottom: -0.85em;
+  display: flex;
+  justify-content: space-between;
+}
+
+.mk-chevron {
+  width: 0.9em;
+  height: 0.9em;
+  color: $mk2-label-3;
+  stroke-width: 2.25;
+}
+
+// The one glass element on a screen
+.mk-glass {
+  position: relative;
+  border-radius: 1.6em;
+  padding: 1.25em;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04) 40%, rgba(255, 255, 255, 0.06));
+  -webkit-backdrop-filter: blur(2em) saturate(180%);
+  backdrop-filter: blur(2em) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 0 1.5em rgba(255, 255, 255, 0.05),
+    0 1em 2.5em rgba(0, 0, 0, 0.35);
+
+  &::before {
+    @include mk-outline($mk-outline);
+  }
+}
+
+// Buttons
+.mk-btn2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  height: 3.25em;
+  padding: 0 1.25em;
+  border-radius: 999px;
+  font-size: 1.0625em;
+  font-weight: 600;
+  white-space: nowrap;
+
+  .mk-icon {
+    width: 1.2em;
+    height: 1.2em;
+    stroke-width: 2;
+  }
+
+  // Pearl: the header's warm-to-cool light, with a highlight along the top edge and a soft glow
+  &.-primary {
+    position: relative;
+    overflow: hidden;
+    background: $mk2-pearl;
+    color: #22161b;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      inset 0 -0.15em 0.4em rgba(120, 70, 110, 0.12),
+      0 0.4em 1.75em rgba(240, 170, 190, 0.32);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0 10% 45%;
+      border-radius: 0 0 50% 50%;
+      background: radial-gradient(closest-side, rgba(255, 255, 255, 0.55), transparent);
+      pointer-events: none;
+    }
+  }
+
+  // Glass, with a faint gradient outline
+  &.-secondary {
+    position: relative;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.06));
+    color: #fff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    -webkit-backdrop-filter: blur(1.5em);
+    backdrop-filter: blur(1.5em);
+
+    &::before {
+      @include mk-outline($mk-outline);
+      opacity: 0.6;
+    }
+  }
+
+  &.-plain {
+    color: $mk2-tint;
+    font-weight: 500;
+  }
+
+  &.-sm {
+    height: 2.5em;
+    font-size: 0.9375em;
+    padding: 0 1.1em;
+  }
+}
+
+// QR code: rounded dots and finder patterns on a white tile
+.mk-qr2 {
+  align-self: center;
+  width: 12.5em;
+  padding: 1em;
+  border-radius: 1.4em;
+  background: #fff;
+
+  svg {
+    width: 100%;
+    height: auto;
+    color: #000;
+  }
+}
+
+.mk-address2 {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 1em;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  word-spacing: 0.25em;
+  text-align: center;
+
+  span {
+    color: $mk2-label-2;
+  }
+}
+
+.mk-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.3em 0.75em;
+  border-radius: 999px;
+  font-size: 0.8125em;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+// Variants for the "don't" examples, which stay loud on purpose
+.mk-glass.-alarm {
+  background: linear-gradient(160deg, rgba(230, 70, 40, 0.75), rgba(150, 30, 15, 0.7) 55%, rgba(90, 15, 10, 0.75));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 200, 180, 0.55),
+    0 0 3em rgba(230, 50, 20, 0.4);
+
+  &::before {
+    background: $mk-outline-alarm;
+  }
+
+  .mk-subhead {
+    color: rgba(255, 255, 255, 0.82);
+  }
+}
+
+.mk-btn2.-alarm {
+  background: linear-gradient(90deg, #ff6b3d, #e8322f);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 0.4em 1.75em rgba(255, 70, 40, 0.45);
+}
+
+.mk-glow.-alarm {
+  background: radial-gradient(closest-side, #ff4a1f, rgba(200, 30, 10, 0.6) 55%, transparent);
+}
+
+.mk-glow.-green {
+  background: radial-gradient(closest-side, #5fe0a0, rgba(120, 200, 230, 0.45) 60%, transparent);
+}
+
+.mk-ok2 {
+  color: #7be3ae;
+}
+
+// Small inline icon next to text, for footnotes and rows
+.mk-inline-icon {
+  display: flex;
+  gap: 0.6em;
+  align-items: flex-start;
+
+  .mk-icon {
+    width: 1.25em;
+    height: 1.25em;
+    margin-top: 0.05em;
+  }
+}
+
+// Group row that starts with an icon or control: content packs to the left, text stack fills
+.mk-group > .-lead {
+  justify-content: flex-start;
+}
+
+.mk-group > * > .mk-fill,
+.mk-option > .mk-fill {
+  flex: 1;
+}
+
+.mk-btn2.-disabled {
+  background: $mk2-fill;
+  color: $mk2-label-3;
+}
+
+// Values at the end of a group row stay on one line
+.mk-group > * > :last-child:not(.mk-stack):not(.mk-fill) {
+  white-space: nowrap;
+}

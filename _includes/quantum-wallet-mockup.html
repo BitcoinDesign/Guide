@@ -1,0 +1,24 @@
+{%- comment -%}
+An app screen mockup for the quantum-ready wallet pages, built in HTML and rendered from
+_includes/quantum-wallet-mockups/<name>.html. Styles: _sass/minima/article/_quantum-wallet-mockup.scss.
+These are made for this content only, not a general component system.
+Screen readers announce it as one image, using alt-text.
+
+Parameters:
+- name: file name below _includes/quantum-wallet-mockups/, without .html
+- alt-text: description of the whole screen
+- ratio: width / height of the screen, default "390 / 520" (ignored for snippets)
+- max-width: largest width in pixels, default 390
+- layout: figure layout class, for example "float-right-desktop"
+- caption: optional caption, markdown
+- strip: true for several screens side by side (see migration-flow.html)
+- snippet: true for a piece of a screen without the phone frame, for example in do/don't examples
+{%- endcomment -%}
+<figure class="qw-mockup-figure{% if include.strip %} -strip{% endif %}{% if include.snippet %} -snippet{% endif %}{% if include.layout %} -{{ include.layout }}{% endif %}" style="--mockup-max: {{ include.max-width | default: 390 }}px; --mockup-ratio: {{ include.ratio | default: '390 / 520' }};">
+<div class="qw-mockup" role="img" aria-label="{{ include.alt-text | escape }}">
+<div class="qw-mockup__screen{% if include.strip %} -strip{% endif %}{% if include.snippet %} -snippet{% endif %}" aria-hidden="true">
+{% include quantum-wallet-mockups/{{ include.name }}.html %}
+</div>
+</div>
+{% if include.caption %}<figcaption markdown="1">{{ include.caption | no_runts | markdownify }}</figcaption>{% endif %}
+</figure>

@@ -117,8 +117,8 @@ How quantum computing and AI affect the cryptography bitcoin relies on, which co
 ---
 
 {% include next-previous.html
-   previousUrl = "/guide/case-studies/saving-satoshi/"
-   previousName = "Saving Satoshi"
+   previousUrl = "/guide/quantum-ready-wallet/deadlines-and-recovery/"
+   previousName = "Deadlines and recovery"
    nextUrl = "/guide/how-it-works/backups/"
    nextName = "Bitcoin backups"
 %}

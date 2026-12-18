@@ -172,6 +172,19 @@ How to design for use cases where it is important to manage multiple wallets in 
 
 An in-depth exploration of a multi-key wallet designed for long-term savings and inheritance. It covers everything from wallet creation, backup, change management and succession.
 
+{% include image.html
+   image = "/assets/images/guide/quantum-ready-wallet/quantum-ready-wallet.jpg"
+   retina = "/assets/images/guide/quantum-ready-wallet/quantum-ready-wallet@2x.jpg"
+   alt-text = "A Send button floating in front of swirling streaks of light that bend around a dark center."
+   width = 1600
+   height = 600
+   link-url = "/guide/quantum-ready-wallet/"
+%}
+
+<h2 class="h3" markdown="1">[Quantum-ready wallet]({{ '/guide/quantum-ready-wallet/' | relative_url }})</h2>
+
+How wallets can reduce quantum exposure today, and guide users through moving to new address types, deadlines, and recovery.
+
 ---
 
 <h2 class="h3" markdown="1">[How it works]({{ '/guide/how-it-works/' | relative_url }})</h2>
