@@ -176,6 +176,7 @@ The above image is an example of how transaction outputs become the inputs to ne
 In the sender's wallet, there are two unspent transaction outputs, one containing 3 bitcoin (represented in blue) and another containing 2 bitcoin (represented in green).
 The sender's wallet uses both of these as inputs in the transaction, meaning that the transaction involves 5 bitcoin total.
 4 bitcoin goes to a payment output in the receiver's wallet (represented in orange), and 1 bitcoin goes to a change output in the sender's wallet (represented in purple).
+This simplified example omits the transaction fee to keep the numbers easy to follow; in an actual transaction, the change output is slightly smaller because the fee equals the difference between total inputs and total outputs.
 
 ### Transaction fee
 
